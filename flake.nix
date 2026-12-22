@@ -2,7 +2,8 @@
   description = "casasulgorgo - SvelteKit landing page";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    # -small: security fixes (node, openssl) land here days before nixpkgs-unstable
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable-small";
     nix2container = {
       url = "github:nlewo/nix2container";
       inputs.nixpkgs.follows = "nixpkgs";
