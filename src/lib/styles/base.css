@@ -13,8 +13,14 @@
 	box-sizing: border-box;
 }
 
+/* Keeps focused elements and #anchors clear of the fixed bars. */
+html {
+	scroll-padding-block: var(--header-height) var(--tabbar-space);
+}
+
 body {
 	margin: 0;
+	padding-bottom: var(--tabbar-space);
 	background: var(--bg);
 	color: var(--ink);
 }

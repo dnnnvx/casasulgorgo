@@ -19,7 +19,7 @@
 			lang={locale}
 			title={localeNames[locale]}
 			aria-current={locale === i18n.locale ? 'true' : undefined}
-			data-sveltekit-noscroll
+			data-sveltekit-reset="false"
 			onclick={() => remember(locale)}
 		>
 			{locale.toUpperCase()}

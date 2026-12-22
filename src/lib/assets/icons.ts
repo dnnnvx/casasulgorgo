@@ -11,17 +11,18 @@ import Calendar from '@tabler/icons-svelte-runes/icons/calendar'
 import Car from '@tabler/icons-svelte-runes/icons/car'
 import Check from '@tabler/icons-svelte-runes/icons/check'
 import Clock from '@tabler/icons-svelte-runes/icons/clock'
+import Dots from '@tabler/icons-svelte-runes/icons/dots'
 import Droplet from '@tabler/icons-svelte-runes/icons/droplet'
 import ExternalLink from '@tabler/icons-svelte-runes/icons/external-link'
 import Eye from '@tabler/icons-svelte-runes/icons/eye'
 import Fish from '@tabler/icons-svelte-runes/icons/fish'
 import Flower from '@tabler/icons-svelte-runes/icons/flower'
 import HeartHandshake from '@tabler/icons-svelte-runes/icons/heart-handshake'
+import Home from '@tabler/icons-svelte-runes/icons/home'
 import InfoCircle from '@tabler/icons-svelte-runes/icons/info-circle'
 import Leaf from '@tabler/icons-svelte-runes/icons/leaf'
 import Mail from '@tabler/icons-svelte-runes/icons/mail'
 import MapPin from '@tabler/icons-svelte-runes/icons/map-pin'
-import Menu2 from '@tabler/icons-svelte-runes/icons/menu-2'
 import Moon from '@tabler/icons-svelte-runes/icons/moon'
 import Parking from '@tabler/icons-svelte-runes/icons/parking'
 import Paw from '@tabler/icons-svelte-runes/icons/paw'
@@ -41,7 +42,6 @@ import Users from '@tabler/icons-svelte-runes/icons/users'
 import VolumeOff from '@tabler/icons-svelte-runes/icons/volume-off'
 import Walk from '@tabler/icons-svelte-runes/icons/walk'
 import World from '@tabler/icons-svelte-runes/icons/world'
-import X from '@tabler/icons-svelte-runes/icons/x'
 import type { Component } from 'svelte'
 
 /** Tabler outline icons (tabler.io/icons), imported one by one so only these are bundled. */
@@ -73,8 +73,8 @@ export const icons = {
 	info: InfoCircle,
 	calendar: Calendar,
 	globe: World,
-	menu: Menu2,
-	close: X,
+	home: Home,
+	more: Dots,
 	check: Check,
 	parking: Parking,
 	table: PicnicTable,

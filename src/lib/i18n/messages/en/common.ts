@@ -14,7 +14,7 @@ export const common = {
 		visit: 'Visit',
 		about: 'About us',
 		contact: 'Contact',
-		menu: 'Menu',
+		more: 'More',
 		language: 'Language',
 		skip: 'Skip to content',
 		home: 'Home',

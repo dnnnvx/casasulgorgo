@@ -110,7 +110,7 @@
 	--card-gap: var(--space-4);
 
 	/* Minimum space between the page content and the screen edge; full-bleed elements pull back by it. */
-	--gutter: 1.25rem;
+	--gutter: max(1.25rem, env(safe-area-inset-left), env(safe-area-inset-right));
 
 	/* Fluid spacing for page gutters and section rhythm. */
 	--space-fluid-s: clamp(var(--space-4), 3vw, var(--space-5));
@@ -120,12 +120,18 @@
 
 	/* Height of the sticky site header's bar (its 1px bottom border comes on top). */
 	--header-height: 3.75rem;
+	/* Space the phone tab bar covers at the bottom, including the home indicator; none on wide screens. */
+	--tabbar-space: 0px;
+
+	@media (width < 56rem) {
+		--tabbar-space: calc(3.5rem + env(safe-area-inset-bottom));
+	}
 
 	/* Header switches (language, theme): every option is the same circle. */
 	--switch-size: 2rem;
 
-	--radius-s: 10px;
-	--radius-m: 14px;
+	--radius-s: 6px;
+	--radius-m: 8px;
 	/* Media flush with the inside of a sheet: its corner minus the border, so the curves run parallel. */
 	--radius-inner: calc(var(--radius-m) - var(--border-width));
 	--radius-pill: 999px;

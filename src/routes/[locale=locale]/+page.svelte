@@ -179,7 +179,10 @@
 	 */
 	.hero {
 		position: sticky;
-		top: min(calc(var(--header-height) + 1px), calc(100svh - var(--hero-height)));
+		top: min(
+			calc(var(--header-height) + 1px),
+			calc(100svh - var(--tabbar-space) - var(--hero-height))
+		);
 	}
 
 	/* As the page covers it, the text drifts up and fades while the land slowly zooms in. */
