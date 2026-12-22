@@ -1,26 +1,25 @@
 <script lang="ts">
 	import Scene from '#lib/components/art/Scene.svelte'
+	import Highlights from '#lib/components/home/Highlights.svelte'
 	import LegendCard from '#lib/components/home/LegendCard.svelte'
 	import MonthCell from '#lib/components/home/MonthCell.svelte'
-	import SpeciesOfDay from '#lib/components/home/SpeciesOfDay.svelte'
 	import VisitTeaser from '#lib/components/home/VisitTeaser.svelte'
 	import GroupTiles from '#lib/components/nature/GroupTiles.svelte'
-	import SpeciesStrip from '#lib/components/nature/SpeciesStrip.svelte'
+	import PhotoTile from '#lib/components/nature/PhotoTile.svelte'
 	import Seo from '#lib/components/site/Seo.svelte'
 	import Icon from '#lib/components/ui/Icon.svelte'
 	import SectionHeading from '#lib/components/ui/SectionHeading.svelte'
+	import Tile from '#lib/components/ui/Tile.svelte'
 	import LiveWeather from '#lib/components/weather/LiveWeather.svelte'
 	import { place } from '#lib/config/place.ts'
 	import { siteUrl } from '#lib/config/site.ts'
 	import { getI18n } from '#lib/i18n/index.ts'
-	import { catalog, isHighlight } from '#lib/nature/catalog.ts'
+	import { speciesOfDay } from '#lib/nature/catalog.ts'
 	import { groups } from '#lib/nature/groups.ts'
 	import type { PageProps } from './$types'
 
 	let { data }: PageProps = $props()
 	const i18n = getI18n()
-
-	let highlights = $derived(catalog.filter((s) => isHighlight(s, data.today.month)))
 </script>
 
 <Seo
@@ -56,24 +55,27 @@
 	}}
 />
 
-<section class="hero">
-	<div class="wrap intro">
+<div class="top">
+	<div class="scene"><Scene label={i18n.m.home.scene} withSky={false} /></div>
+	<section class="wrap intro">
 		<h1>{i18n.m.home.heading}</h1>
 		<p class="lead">{i18n.m.home.lead}</p>
-	</div>
-	<div class="scene"><Scene label={i18n.m.home.scene} withSky={false} /></div>
-</section>
-
-<div class="wrap now">
-	<div class="sheet cells">
-		<LiveWeather weather={data.weather} />
-		<MonthCell month={data.today.month} />
-		{#if highlights.length}
-			<div class="strip"><SpeciesStrip species={highlights} label={i18n.m.home.highlights} /></div>
-		{/if}
-		<div class="of-the-day"><SpeciesOfDay day={data.today} /></div>
+	</section>
+	<div class="wrap">
+		<div class="sheet cells now">
+			<LiveWeather weather={data.weather} />
+			<MonthCell month={data.today.month} />
+			<div class="of-the-day">
+				<PhotoTile species={speciesOfDay(data.today)} label={i18n.m.home.ofTheDay} />
+			</div>
+		</div>
 	</div>
 </div>
+
+<section class="wrap section reveal" aria-labelledby="highlights">
+	<SectionHeading id="highlights" title={i18n.m.home.highlights} />
+	<Highlights day={data.today} />
+</section>
 
 <section class="wrap section reveal" aria-labelledby="groups">
 	<SectionHeading
@@ -84,39 +86,68 @@
 	<GroupTiles {groups} />
 </section>
 
-<section class="wrap section about reveal" aria-labelledby="about">
-	<h2 id="about">{i18n.m.home.aboutTitle}</h2>
-	<dl class="sheet cells facts">
+<section class="wrap section reveal" aria-labelledby="about">
+	<SectionHeading id="about" title={i18n.m.home.aboutTitle} />
+	<div class="sheet cells gorgo">
+		<div class="wide tall">
+			<Tile>
+				{#snippet ghost()}
+					<Icon name="ripple" size={150} />
+				{/snippet}
+				<h3>{i18n.m.home.originTitle}</h3>
+				<p class="origin">{i18n.m.home.origin}</p>
+			</Tile>
+		</div>
 		{#each i18n.m.home.facts as fact (fact.value)}
-			<div>
-				<dt>{fact.value}</dt>
-				<dd>{fact.label}</dd>
+			<div class="fact">
+				<p class="value">{fact.value}</p>
+				<p class="muted">{fact.label}</p>
 			</div>
 		{/each}
-	</dl>
-	<div class="text">
-		<p>{i18n.m.home.origin}</p>
-		<p>{i18n.m.home.about}</p>
-	</div>
-	<div class="pair">
-		<LegendCard title={i18n.m.home.legendTitle} text={i18n.m.home.legend} />
-		<VisitTeaser />
+		<div class="wide">
+			<LegendCard title={i18n.m.home.legendTitle} text={i18n.m.home.legend} />
+		</div>
+		<div class="single">
+			<Tile href={i18n.path('/about')}>
+				<h3>{i18n.m.nav.about}</h3>
+				<p class="muted">{i18n.m.home.about}</p>
+			</Tile>
+		</div>
+		<div class="single"><VisitTeaser /></div>
 	</div>
 	<p class="draft"><Icon name="info" size={16} /> {i18n.m.common.draft}</p>
 </section>
 
 <style>
-	.hero {
+	/* The sky starts at the top of the page and dissolves into it behind the data. */
+	.top {
 		position: relative;
-		overflow: hidden;
-		background: var(--primary);
-		color: var(--on-primary);
+		isolation: isolate;
+		background: linear-gradient(var(--sky), var(--bg) 32rem);
+	}
+
+	.scene {
+		position: absolute;
+		z-index: -1;
+		inset: 0 0 auto auto;
+		width: 100%;
+		height: 27rem;
+		mask-image: linear-gradient(#000 60%, transparent);
+	}
+
+	/* Dusk: the drawing has daylight colours, so dark mode shades it. Full width, or the sky shows a seam. */
+	.top::after {
+		position: absolute;
+		z-index: -1;
+		inset: 0 0 auto;
+		height: 27rem;
+		background: linear-gradient(light-dark(transparent, rgb(12 20 24 / 0.45)) 60%, transparent);
+		pointer-events: none;
+		content: "";
 	}
 
 	.intro {
-		position: relative;
-		z-index: 1;
-		padding-block: var(--space-5) var(--space-3);
+		padding-block: var(--space-6) 13rem;
 	}
 
 	h1 {
@@ -126,129 +157,123 @@
 
 	.lead {
 		max-width: 28rem;
-		margin-top: var(--space-2);
+		margin-top: var(--space-3);
 	}
 
-	.scene {
-		height: 9rem;
+	@media (max-width: 43.99rem) {
+		/* The text comes first on a phone, with the scene below it. */
+		.scene {
+			top: 9rem;
+			height: 20rem;
+			mask-image: linear-gradient(transparent, #000 25% 60%, transparent);
+		}
 	}
 
-	/* Wide enough for the land to sit beside the text instead of under it. */
 	@media (min-width: 44rem) {
+		.scene {
+			width: 72%;
+		}
+
 		.intro {
 			display: flex;
 			flex-direction: column;
 			justify-content: center;
-			min-height: 17rem;
-			padding-bottom: var(--space-7);
+			min-height: 21rem;
+			padding-block: var(--space-5) var(--space-6);
 		}
 
 		h1,
 		.lead {
-			max-width: 45%;
+			max-width: 42%;
 		}
 
-		.scene {
-			position: absolute;
-			inset: 0 0 0 auto;
-			width: 55%;
-			height: auto;
+		.lead {
+			max-width: min(26rem, 36%);
+			text-wrap: pretty;
 		}
-	}
 
-	/* Overlaps the hero, so the live data reads as part of the first screen. */
-	.now {
-		position: relative;
-		z-index: 1;
-		margin-top: calc(-1 * var(--space-5));
-	}
-
-	.of-the-day {
-		order: 1;
-	}
-
-	@media (min-width: 44rem) {
-		.now .cells {
+		.now {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 
-		.strip,
 		.of-the-day {
 			grid-column: 1 / -1;
 		}
 	}
 
 	@media (min-width: 64rem) {
-		.now .cells {
+		h1 {
+			font-size: var(--text-5xl);
+		}
+
+		.now {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 
 		.of-the-day {
 			grid-column: auto;
-			order: 0;
-		}
-
-		.strip {
-			order: 1;
 		}
 	}
 
-	.about {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-4);
-	}
-
-	.about h2 {
-		font-size: var(--text-2xl);
-	}
-
-	.facts {
+	.gorgo {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		margin: 0;
 	}
 
-	.facts div {
-		padding: var(--space-4);
+	.wide,
+	.single {
+		grid-column: 1 / -1;
 	}
 
-	.facts dt {
-		font-size: var(--text-xl);
+	@media (min-width: 44rem) {
+		.single {
+			grid-column: auto;
+		}
+	}
+
+	@media (min-width: 64rem) {
+		.gorgo {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+
+		.wide {
+			grid-column: span 2;
+		}
+
+		.tall {
+			grid-row: span 2;
+		}
+	}
+
+	.fact {
+		padding: var(--space-5);
+	}
+
+	.value {
+		font-size: var(--text-2xl);
 		font-weight: 500;
 		font-variant-numeric: tabular-nums;
 		line-height: 1.2;
 	}
 
-	.facts dd {
-		margin: var(--space-1) 0 0;
+	h3 {
+		font-size: var(--text-xl);
+	}
+
+	.origin {
+		max-width: 34rem;
+		font-size: var(--text-l);
+	}
+
+	.muted {
 		color: var(--muted);
 		font-size: var(--text-s);
-	}
-
-	.text,
-	.pair {
-		display: grid;
-		gap: var(--space-3) var(--card-gap);
-	}
-
-	@media (min-width: 52rem) {
-		.facts {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
-		}
-
-		.text {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-
-		.pair {
-			grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-		}
 	}
 
 	.draft {
 		display: flex;
 		align-items: center;
 		gap: var(--space-2);
+		margin-top: var(--space-4);
 		color: var(--muted);
 		font-size: var(--text-s);
 	}

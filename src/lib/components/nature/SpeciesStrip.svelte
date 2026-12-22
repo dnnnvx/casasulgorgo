@@ -38,7 +38,7 @@
 	}
 
 	li {
-		flex: 1 0 5.5rem;
+		flex: 0 0 6rem;
 	}
 
 	a {

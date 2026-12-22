@@ -1,6 +1,7 @@
 <script lang="ts">
 	import SpriteIcon from '#lib/components/art/SpriteIcon.svelte'
 	import Backdrop from '#lib/components/ui/Backdrop.svelte'
+	import Tile from '#lib/components/ui/Tile.svelte'
 	import { getI18n } from '#lib/i18n/index.ts'
 	import { inGroup } from '#lib/nature/catalog.ts'
 	import { groupPath } from '#lib/nature/labels.ts'
@@ -15,7 +16,7 @@
 	{#each groups as group (group)}
 		{@const members = inGroup(group)}
 		<li>
-			<a href={i18n.path(groupPath(group))}>
+			<Tile href={i18n.path(groupPath(group))}>
 				<span class="art">
 					<Backdrop theme={group}>
 						{#if members[0]}
@@ -25,7 +26,7 @@
 				</span>
 				<span class="name">{i18n.m.groups[group].name}</span>
 				<span class="count">{i18n.m.common.species(members.length)}</span>
-			</a>
+			</Tile>
 		</li>
 	{/each}
 </ul>
@@ -45,27 +46,12 @@
 		}
 	}
 
-	a {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		height: 100%;
-		padding: var(--space-3) var(--space-1);
-		color: var(--ink);
-		text-align: center;
-		text-decoration: none;
-	}
-
-	a:hover {
-		background: var(--panel-hover);
+	li {
+		--tile-padding: 0;
 	}
 
 	.art {
-		margin-bottom: var(--space-2);
-		width: 3rem;
-		height: 3rem;
-		overflow: hidden;
-		border-radius: var(--radius-s);
+		height: 6rem;
 	}
 
 	.art :global(.backdrop) {
@@ -73,14 +59,24 @@
 	}
 
 	.sprite {
-		display: grid;
-		place-items: center;
-		height: 100%;
-		padding: var(--space-2);
+		display: block;
+		width: 4rem;
+		margin: var(--space-4) auto 0;
 	}
 
-	.sprite :global(svg) {
-		filter: drop-shadow(0 1px 0 rgb(0 0 0 / 0.12));
+	@media (prefers-reduced-motion: no-preference) {
+		.sprite {
+			transition: transform 0.3s ease-out;
+		}
+
+		li:hover .sprite {
+			transform: translateY(-4px);
+		}
+	}
+
+	.name,
+	.count {
+		padding-inline: var(--space-3);
 	}
 
 	.name {
@@ -90,11 +86,13 @@
 		-webkit-line-clamp: 2;
 		line-clamp: 2;
 		font-size: var(--text-s);
-		font-weight: 600;
-		line-height: 1.2;
+		font-weight: 500;
+		line-height: 1.25;
 	}
 
 	.count {
+		margin-top: auto;
+		padding-bottom: var(--space-3);
 		color: var(--muted);
 		font-size: var(--text-s);
 	}

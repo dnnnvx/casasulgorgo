@@ -61,3 +61,9 @@ export const today = (date = new Date()): Day => {
 /** Days since 1 January 1970 — a simple, ever-increasing number for the date. */
 export const dayNumber = ({ year, month, day }: Day) =>
 	Math.floor(Date.UTC(year, month, day) / 86_400_000)
+
+/** Up to `count` items, starting one further along the list every day, so a long list gets its turn. */
+export const daily = <T>(list: readonly T[], day: Day, count: number): T[] => {
+	const start = dayNumber(day) % Math.max(list.length, 1)
+	return [...list.slice(start), ...list.slice(0, start)].slice(0, count)
+}

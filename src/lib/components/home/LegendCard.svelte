@@ -2,25 +2,22 @@
 	/** The legend on a moonless night: the whole card is the scene, with the text on top. */
 	let { title, text }: { title: string; text: string } = $props()
 
-	// Stars gather in the top-right corner, leaving the left clear for the text.
 	const stars = [
-		[10, 6, 0.5],
-		[24, 14, 0.4],
-		[36, 5, 0.6],
-		[50, 12, 0.45],
-		[60, 4, 0.5],
-		[68, 17, 0.4],
-		[78, 8, 0.6],
-		[88, 15, 0.45],
-		[94, 4, 0.5],
-		[32, 22, 0.35],
-		[72, 25, 0.35]
+		[6, 6, 0.4],
+		[17, 3, 0.5],
+		[29, 8, 0.35],
+		[41, 4, 0.45],
+		[52, 9, 0.4],
+		[61, 3, 0.35],
+		[70, 7, 0.5],
+		[80, 4, 0.4],
+		[88, 9, 0.35],
+		[95, 5, 0.5]
 	] as const
 </script>
 
 <section>
-	<!-- The sky is a corner of its own, so a tall (narrow) card keeps the stars off the text. -->
-	<svg class="sky" viewBox="0 0 100 40" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
+	<svg class="sky" viewBox="0 0 100 12" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
 		{#each stars as [x, y, r] (`${x}-${y}`)}
 			<circle cx={x} cy={y} {r} />
 		{/each}
@@ -32,41 +29,24 @@
 </section>
 
 <style>
+	/* Stars in a strip above the text, so they never cross it. */
 	section {
 		position: relative;
-		overflow: hidden;
-		min-height: 11rem;
-		padding: var(--space-fluid-s);
-		border-radius: var(--radius-m);
+		height: 100%;
+		padding: 5rem var(--space-5) var(--space-5);
 		background: linear-gradient(170deg, var(--night-from), var(--night-to));
 		color: var(--on-forest);
 	}
 
 	.sky {
 		position: absolute;
-		top: 0;
-		right: 0;
-		width: min(60%, 34rem);
-		height: 100%;
+		inset: 0 0 auto;
+		width: 100%;
+		height: 4.5rem;
 		fill: rgb(255 255 255 / 0.6);
 	}
 
-	@media (max-width: 40rem) {
-		/* Stars in a strip above the text, so they never cross it. */
-		section {
-			padding-top: var(--space-7);
-			padding-bottom: var(--space-5);
-		}
-
-		.sky {
-			width: 100%;
-			height: 2.5rem;
-			fill: rgb(255 255 255 / 0.5);
-		}
-	}
-
 	.text {
-		position: relative;
 		max-width: 38rem;
 	}
 

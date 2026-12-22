@@ -20,6 +20,7 @@ export const home: Messages['home'] = {
 	],
 	groupsTitle: 'Who lives at the gorgo',
 	aboutTitle: 'The gorgo',
+	originTitle: 'Born of a flood',
 	about:
 		'We live next to Gorgo della Sposa and want to look after it. This site gathers what lives there, season by season, and how to visit it while respecting nature.',
 	origin:

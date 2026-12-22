@@ -18,6 +18,7 @@ export const home = {
 	],
 	groupsTitle: 'Chi abita il gorgo',
 	aboutTitle: 'Il gorgo',
+	originTitle: 'Nato da una piena',
 	about:
 		'Viviamo accanto al Gorgo della Sposa e vogliamo prendercene cura. Questo sito raccoglie ciò che vi abita, stagione per stagione, e come visitarlo nel rispetto della natura.',
 	origin:

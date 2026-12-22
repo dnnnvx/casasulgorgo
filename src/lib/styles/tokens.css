@@ -16,28 +16,31 @@
 	--tile: light-dark(#eef3dd, #dfe6c6);
 
 	--accent: light-dark(#a3541c, #e6a061);
-	/* Warm parchment neutrals (dark mode: warm brown-green instead of near-black). */
-	--bg: light-dark(#f8f1e1, #1a1713);
-	--surface: light-dark(#fffaf0, #231f19);
-	--surface-2: light-dark(#f1e8d2, #2b261e);
-	--ink: light-dark(#3a2e20, #f0e8d6);
-	--muted: light-dark(#7a6a52, #b3a68d);
-	--line: light-dark(#e2d5b8, #3a3328);
+	/* Near-white neutrals with a hint of the green, so photos and sprites bring the colour. */
+	--bg: light-dark(#f8f8f3, #11140f);
+	--surface: light-dark(#ffffff, #191d16);
+	--surface-2: light-dark(#eeefe5, #20251c);
+	--ink: light-dark(#22281c, #eceee4);
+	--muted: light-dark(#62685a, #a4ab98);
+	--line: light-dark(#e5e7da, #2a3024);
 	--forest: #1f3a2a;
 
-	/* Panels: cream fill and a thin warm outline. */
-	--panel: light-dark(#fff6e2, #2a251d);
-	--panel-hover: light-dark(#fdeccb, #332d23);
-	--chip: light-dark(#f5e8c8, #373023);
-	--chip-hover: light-dark(#efddb0, #43392a);
+	/* Panels: white fill and a thin outline. */
+	--panel: light-dark(#ffffff, #191d16);
+	--panel-hover: light-dark(#f7f9ee, #1f241b);
+	--chip: light-dark(#ecefe0, #272d21);
+	--chip-hover: light-dark(#e0e5cf, #323a2a);
 	/* Chips sitting on a panel step back towards the page in light mode, forward in dark. */
-	--chip-on-panel: light-dark(#f8f1e1, #3b3326);
+	--chip-on-panel: light-dark(#f3f5ea, #272d21);
 
-	--border: light-dark(#c9b183, #5a4d39);
+	--border: light-dark(#d9dccb, #343b2d);
 	--border-width: 1px;
 	/* Outline of dark green cards; lighter in dark mode so it shows against the page. */
 	--forest-edge: light-dark(#1b3828, #3f6a4e);
 	--on-forest: #f3efdf;
+
+	/* Behind the home scene: morning sky, or dusk in dark mode. */
+	--sky: light-dark(#cfe6e6, #1b2f33);
 
 	/* Seasons */
 	--winter: #9db8c6;
@@ -130,7 +133,7 @@
 	--switch-size: 2rem;
 
 	--radius-s: 6px;
-	--radius-m: 8px;
+	--radius-m: 12px;
 	/* Media flush with the inside of a sheet: its corner minus the border, so the curves run parallel. */
 	--radius-inner: calc(var(--radius-m) - var(--border-width));
 	--radius-pill: 999px;

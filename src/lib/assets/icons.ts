@@ -28,6 +28,7 @@ import Moon from '@tabler/icons-svelte-runes/icons/moon'
 import Paw from '@tabler/icons-svelte-runes/icons/paw'
 import PicnicTable from '@tabler/icons-svelte-runes/icons/picnic-table'
 import Recycle from '@tabler/icons-svelte-runes/icons/recycle'
+import Ripple from '@tabler/icons-svelte-runes/icons/ripple'
 import Route from '@tabler/icons-svelte-runes/icons/route'
 import School from '@tabler/icons-svelte-runes/icons/school'
 import Seedling from '@tabler/icons-svelte-runes/icons/seedling'
@@ -82,6 +83,7 @@ export const icons = {
 	handshake: HeartHandshake,
 	community: BuildingCommunity,
 	recycle: Recycle,
+	ripple: Ripple,
 	school: School,
 	seedling: Seedling,
 	server: Server,
