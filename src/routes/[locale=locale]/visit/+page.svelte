@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { IconName } from '#lib/assets/icons.ts'
+	import PatternTop from '#lib/components/art/PatternTop.svelte'
 	import PlaceMap from '#lib/components/site/PlaceMap.svelte'
 	import Seo from '#lib/components/site/Seo.svelte'
 	import Button from '#lib/components/ui/Button.svelte'
@@ -10,6 +11,7 @@
 	import LiveWeather from '#lib/components/weather/LiveWeather.svelte'
 	import { mapLinks } from '#lib/config/place.ts'
 	import { getI18n } from '#lib/i18n/index.ts'
+	import { inSeason } from '#lib/nature/catalog.ts'
 	import type { PageProps } from './$types'
 
 	let { data }: PageProps = $props()
@@ -42,29 +44,32 @@
 
 <Seo title={v.title} description={v.lead} />
 
-<PageHeader title={v.title} lead={v.lead} />
-
-<div class="wrap">
-	<div class="sheet cells today">
-		<LiveWeather weather={data.weather} />
-		<section aria-labelledby="when">
-			<h2 id="when" class="overline">{v.whenTitle}</h2>
-			<ul>
-				{#each v.when as item, i (item.title)}
-					<li>
-						<Icon name={whenIcons[i] ?? 'sun'} />
-						<span><strong>{item.title}</strong> <span class="muted">{item.text}</span></span>
-					</li>
-				{/each}
-			</ul>
-		</section>
+<PatternTop species={inSeason(data.today)}>
+	{#snippet header()}
+		<PageHeader title={v.title} lead={v.lead} />
+	{/snippet}
+	<div class="wrap">
+		<div class="sheet cells today">
+			<LiveWeather weather={data.weather} />
+			<section aria-labelledby="when">
+				<h2 id="when" class="overline">{v.whenTitle}</h2>
+				<ul>
+					{#each v.when as item, i (item.title)}
+						<li>
+							<Icon name={whenIcons[i] ?? 'sun'} />
+							<span><strong>{item.title}</strong> <span class="muted">{item.text}</span></span>
+						</li>
+					{/each}
+				</ul>
+			</section>
+		</div>
 	</div>
-</div>
+</PatternTop>
 
 <section class="wrap section" aria-labelledby="reach">
 	<SectionHeading id="reach" title={v.reachTitle} />
-	<div class="reach">
-		<div>
+	<div class="sheet cells reach">
+		<div class="map">
 			<PlaceMap label={v.map.label} />
 			<p class="cluster open-in">
 				<span class="muted">{v.map.openIn}</span>
@@ -76,7 +81,7 @@
 			</p>
 		</div>
 		<!-- Sharing a name makes the browser keep only one of them open. -->
-		<div class="sheet cells">
+		<div>
 			<details name="reach" open>
 				<summary><Icon name="car" /> {v.reach.car.title}</summary>
 				<div class="routes">
@@ -125,7 +130,7 @@
 <section class="wrap section" aria-labelledby="info">
 	<SectionHeading id="info" title={v.infoTitle} />
 	<IconCells items={info} columns={4} />
-	<div class="bring">
+	<div class="sheet bring">
 		<h3>{v.bringTitle}</h3>
 		<ul>
 			{#each v.bring as item (item)}
@@ -153,14 +158,14 @@
 		}
 	}
 
-	.reach {
-		display: grid;
-		gap: var(--card-gap);
-		align-items: start;
+	/* The map takes whatever height the directions beside it need. */
+	.map {
+		display: flex;
+		flex-direction: column;
 	}
 
-	.reach > * {
-		min-width: 0;
+	.map :global(figure) {
+		flex: 1;
 	}
 
 	ul {
@@ -202,11 +207,15 @@
 	}
 
 	.open-in {
-		margin-top: var(--space-2);
+		padding: var(--space-2) var(--space-4);
 	}
 
 	details {
 		padding-inline: var(--space-4);
+	}
+
+	details + details {
+		border-top: 1px solid var(--line);
 	}
 
 	details[open] {
@@ -284,7 +293,11 @@
 	}
 
 	.bring {
+		--fill: var(--forest);
+		--edge: var(--forest-edge);
 		margin-top: var(--space-4);
+		padding: var(--space-4);
+		color: var(--on-forest);
 	}
 
 	.bring ul {
@@ -302,6 +315,6 @@
 	}
 
 	.bring li :global(svg) {
-		color: var(--primary-ink);
+		color: var(--primary);
 	}
 </style>

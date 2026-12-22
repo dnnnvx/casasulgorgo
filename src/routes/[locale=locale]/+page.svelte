@@ -15,23 +15,12 @@
 	import { place } from '#lib/config/place.ts'
 	import { siteUrl } from '#lib/config/site.ts'
 	import { getI18n } from '#lib/i18n/index.ts'
-	import { isActive } from '#lib/nature/calendar.ts'
-	import { catalog, speciesOfDay } from '#lib/nature/catalog.ts'
+	import { inSeason, speciesOfDay } from '#lib/nature/catalog.ts'
 	import { groups } from '#lib/nature/groups.ts'
-	import { daily } from '#lib/nature/seasons.ts'
 	import type { PageProps } from './$types'
 
 	let { data }: PageProps = $props()
 	const i18n = getI18n()
-
-	// The wallpaper follows the year: up to 24 of the species active this month.
-	let inSeason = $derived(
-		daily(
-			catalog.filter((s) => isActive(s, data.today.month)),
-			data.today,
-			24
-		)
-	)
 </script>
 
 <Seo
@@ -67,7 +56,7 @@
 	}}
 />
 
-<PatternTop species={inSeason}>
+<PatternTop species={inSeason(data.today)}>
 	{#snippet header()}
 		<section class="wrap intro">
 			<h1>{i18n.m.home.heading}</h1>
@@ -173,16 +162,7 @@
 
 	/* Same proportions as the drawing's frame. */
 	.scene {
-		position: relative;
 		aspect-ratio: 208 / 138;
-	}
-
-	/* It has daylight colours, so dark mode shades it. */
-	.scene::after {
-		position: absolute;
-		inset: 0;
-		background: light-dark(transparent, rgb(12 20 24 / 0.35));
-		content: "";
 	}
 
 	.gorgo {

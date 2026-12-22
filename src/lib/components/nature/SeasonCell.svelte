@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Backdrop from '#lib/components/ui/Backdrop.svelte'
 	import Badge from '#lib/components/ui/Badge.svelte'
 	import { getI18n } from '#lib/i18n/index.ts'
 	import { isActive, turnover } from '#lib/nature/calendar.ts'
@@ -21,6 +22,9 @@
 </script>
 
 <section aria-labelledby="season-{season}">
+	{#if !current}
+		<div class="band"><Backdrop theme={season} /></div>
+	{/if}
 	<h2 id="season-{season}">
 		<span class="dot" style:background="var(--{season})"></span>
 		{i18n.m.seasons[season]}
@@ -61,6 +65,16 @@
 		flex-direction: column;
 		gap: var(--space-3);
 		padding: var(--space-4);
+	}
+
+	/* Bleeds to the edges of the cell. */
+	.band {
+		height: 5rem;
+		margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-4)) 0;
+	}
+
+	.band :global(.backdrop) {
+		height: 100%;
 	}
 
 	h2 {

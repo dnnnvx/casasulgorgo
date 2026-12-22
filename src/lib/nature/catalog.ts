@@ -1,5 +1,5 @@
 import { isActive, isQuiet, phases } from './calendar.ts'
-import { type Day, dayNumber, monthIndex, type Season, seasonMonths } from './seasons.ts'
+import { type Day, daily, dayNumber, monthIndex, type Season, seasonMonths } from './seasons.ts'
 import type { Group, Phase, Species, SpeciesData } from './types.ts'
 
 const routine: readonly Phase[] = ['present', 'leaf']
@@ -14,6 +14,14 @@ export const catalog: readonly Species[] = Object.entries(modules)
 export const inGroup = (group: Group) => catalog.filter((s) => s.group === group)
 
 export const findSpecies = (slug: string) => catalog.find((s) => s.slug === slug)
+
+/** The wallpaper of pages about no group in particular: up to 24 of the species active this month. */
+export const inSeason = (day: Day) =>
+	daily(
+		catalog.filter((s) => isActive(s, day.month)),
+		day,
+		24
+	)
 
 /** Something worth going out for: breeding, migrating, flowering, fruiting… */
 export const isHighlight = (s: Species, month: number) => {

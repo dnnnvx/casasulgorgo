@@ -1,15 +1,18 @@
 <script lang="ts">
+	import PatternTop from '#lib/components/art/PatternTop.svelte'
+	import PhotoTile from '#lib/components/nature/PhotoTile.svelte'
 	import Seo from '#lib/components/site/Seo.svelte'
 	import Button from '#lib/components/ui/Button.svelte'
-	import Card from '#lib/components/ui/Card.svelte'
 	import Icon from '#lib/components/ui/Icon.svelte'
 	import PageHeader from '#lib/components/ui/PageHeader.svelte'
+	import Tile from '#lib/components/ui/Tile.svelte'
 	import { limits, roles } from '#lib/forms/contact.ts'
 	import { getI18n } from '#lib/i18n/index.ts'
+	import { inSeason, speciesOfDay } from '#lib/nature/catalog.ts'
 	import { enhance } from '$app/forms'
 	import type { PageProps } from './$types'
 
-	let { form }: PageProps = $props()
+	let { data, form }: PageProps = $props()
 	const i18n = getI18n()
 
 	let c = $derived(i18n.m.contact)
@@ -21,124 +24,150 @@
 
 <Seo title={c.title} description={c.lead} />
 
-<PageHeader title={c.title} lead={c.lead} />
+<PatternTop species={inSeason(data.today)}>
+	{#snippet header()}
+		<PageHeader title={c.title} lead={c.lead} />
+	{/snippet}
+	<div class="wrap">
+		<div class="sheet cells main">
+			{#if form && 'sent' in form}
+				<div class="panel done">
+					<h2 class="sent"><Icon name="check" /> {c.sent.title}</h2>
+					<p>{c.sent.text}</p>
+					<p class="cluster actions">
+						<Button href={i18n.path('/nature')} variant="dark" iconAfter="arrowRight">
+							{i18n.m.home.explore}
+						</Button>
+						<Button href={i18n.path('/contact')} variant="outline">{c.sent.again}</Button>
+					</p>
+				</div>
+			{:else}
+				<div class="panel">
+					<form
+						method="POST"
+						novalidate
+						use:enhance={() => {
+							sending = true
+							return async ({ update }) => {
+								await update()
+								sending = false
+							}
+						}}
+					>
+						<fieldset>
+							<legend>{c.role}</legend>
+							<div class="roles">
+								{#each roles as role (role)}
+									<label class="role">
+										<input
+											type="radio"
+											name="role"
+											value={role}
+											checked={(values?.role ?? 'other') === role}
+										>
+										<span>{c.roles[role]}</span>
+									</label>
+								{/each}
+							</div>
+						</fieldset>
 
-<section class="wrap form">
-	{#if form && 'sent' in form}
-		<Card tone="primary">
-			<h2 class="sent"><Icon name="check" /> {c.sent.title}</h2>
-			<p>{c.sent.text}</p>
-			<p class="cluster actions">
-				<Button href={i18n.path('/nature')} variant="dark" iconAfter="arrowRight">
-					{i18n.m.home.explore}
-				</Button>
-				<Button href={i18n.path('/contact')} variant="outline">{c.sent.again}</Button>
-			</p>
-		</Card>
-	{:else}
-		<Card>
-			<form
-				method="POST"
-				novalidate
-				use:enhance={() => {
-					sending = true
-					return async ({ update }) => {
-						await update()
-						sending = false
-					}
-				}}
-			>
-				<fieldset>
-					<legend>{c.role}</legend>
-					<div class="roles">
-						{#each roles as role (role)}
-							<label class="role">
+						<div class="pair">
+							<label class="field">
+								<span class="label">{c.name}</span>
 								<input
-									type="radio"
-									name="role"
-									value={role}
-									checked={(values?.role ?? 'other') === role}
+									class="control"
+									name="name"
+									autocomplete="name"
+									required
+									maxlength={limits.name}
+									value={values?.name ?? ''}
+									aria-invalid={errors?.name || undefined}
 								>
-								<span>{c.roles[role]}</span>
+								{#if errors?.name}
+									<span class="error">{c.errors.name}</span>
+								{/if}
 							</label>
-						{/each}
-					</div>
-				</fieldset>
+							<label class="field">
+								<span class="label">{c.email}</span>
+								<input
+									class="control"
+									name="email"
+									type="email"
+									autocomplete="email"
+									required
+									maxlength={limits.email}
+									value={values?.email ?? ''}
+									aria-invalid={errors?.email || undefined}
+								>
+								{#if errors?.email}
+									<span class="error">{c.errors.email}</span>
+								{/if}
+							</label>
+						</div>
 
-				<div class="pair">
-					<label class="field">
-						<span class="label">{c.name}</span>
-						<input
-							class="control"
-							name="name"
-							autocomplete="name"
-							required
-							maxlength={limits.name}
-							value={values?.name ?? ''}
-							aria-invalid={errors?.name || undefined}
-						>
-						{#if errors?.name}
-							<span class="error">{c.errors.name}</span>
+						<label class="field">
+							<span class="label">{c.message}</span>
+							<textarea
+								class="control"
+								name="message"
+								rows="7"
+								required
+								minlength={limits.message.min}
+								maxlength={limits.message.max}
+								placeholder={c.messageHint}
+								aria-invalid={errors?.message || undefined}
+							>{values?.message ?? ''}</textarea>
+							{#if errors?.message}
+								<span class="error">{c.errors.message}</span>
+							{/if}
+						</label>
+
+						<!-- Hidden from people, tempting for bots. -->
+						<label class="visually-hidden" aria-hidden="true">
+							Website <input name="website" tabindex="-1" autocomplete="off">
+						</label>
+
+						{#if problem === 'throttled' || problem === 'failed'}
+							<p class="error" role="alert">{c.errors[problem]}</p>
 						{/if}
-					</label>
-					<label class="field">
-						<span class="label">{c.email}</span>
-						<input
-							class="control"
-							name="email"
-							type="email"
-							autocomplete="email"
-							required
-							maxlength={limits.email}
-							value={values?.email ?? ''}
-							aria-invalid={errors?.email || undefined}
-						>
-						{#if errors?.email}
-							<span class="error">{c.errors.email}</span>
-						{/if}
-					</label>
+
+						<div class="submit">
+							<Button type="submit" icon="mail">{sending ? c.sending : c.send}</Button>
+							<p class="privacy">{c.privacy}</p>
+						</div>
+					</form>
 				</div>
-
-				<label class="field">
-					<span class="label">{c.message}</span>
-					<textarea
-						class="control"
-						name="message"
-						rows="7"
-						required
-						minlength={limits.message.min}
-						maxlength={limits.message.max}
-						placeholder={c.messageHint}
-						aria-invalid={errors?.message || undefined}
-					>{values?.message ?? ''}</textarea>
-					{#if errors?.message}
-						<span class="error">{c.errors.message}</span>
-					{/if}
-				</label>
-
-				<!-- Hidden from people, tempting for bots. -->
-				<label class="visually-hidden" aria-hidden="true">
-					Website <input name="website" tabindex="-1" autocomplete="off">
-				</label>
-
-				{#if problem === 'throttled' || problem === 'failed'}
-					<p class="error" role="alert">{c.errors[problem]}</p>
-				{/if}
-
-				<div class="submit">
-					<Button type="submit" icon="mail">{sending ? c.sending : c.send}</Button>
-					<p class="privacy">{c.privacy}</p>
-				</div>
-			</form>
-		</Card>
-	{/if}
-</section>
+			{/if}
+			<div class="cells side">
+				<Tile href={i18n.path('/about')} tone="forest">
+					<h2>{i18n.m.about.joinTitle}</h2>
+					<p>{i18n.m.about.joinLead}</p>
+				</Tile>
+				<PhotoTile species={speciesOfDay(data.today)} label={i18n.m.home.ofTheDay} />
+			</div>
+		</div>
+	</div>
+</PatternTop>
 
 <style>
-	/* A form reads better narrow, even on a wide screen. */
-	.form {
-		max-width: 44rem;
-		margin-left: max(var(--gutter), (100% - var(--wrap)) / 2);
+	.panel {
+		padding: var(--space-5);
+	}
+
+	.done {
+		background: var(--primary);
+		color: var(--on-primary);
+	}
+
+	.side {
+		grid-template-rows: auto minmax(16rem, 1fr);
+		background: var(--line);
+	}
+
+	@media (min-width: 60rem) {
+		.main {
+			grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+		}
 	}
 
 	form {
@@ -247,11 +276,14 @@
 		font-size: var(--text-s);
 	}
 
+	h2 {
+		font-size: var(--text-xl);
+	}
+
 	.sent {
 		display: flex;
 		align-items: center;
 		gap: var(--space-2);
-		font-size: var(--text-xl);
 	}
 
 	.actions {

@@ -49,4 +49,24 @@
 	.header {
 		--muted: var(--ink);
 	}
+
+	/* Small text blurs the sprites right behind it into an even tint; the title is large enough without. */
+	.header :global(:is(p, ol)) {
+		position: relative;
+		z-index: 0;
+		width: fit-content;
+		font-weight: 500;
+	}
+
+	.header :global(:is(p, ol)::before) {
+		position: absolute;
+		z-index: -1;
+		inset: calc(-1 * var(--space-2)) calc(-1 * var(--space-4));
+		backdrop-filter: blur(14px);
+		mask-image:
+			linear-gradient(to right, transparent, #000 1rem calc(100% - 1rem), transparent),
+			linear-gradient(transparent, #000 0.5rem calc(100% - 0.5rem), transparent);
+		mask-composite: intersect;
+		content: "";
+	}
 </style>

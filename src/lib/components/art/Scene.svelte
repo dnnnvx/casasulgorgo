@@ -444,6 +444,7 @@
 			<Pixels class="wing down" runs={sprite(birdDown, x, y)} />
 		{/each}
 	</g>
+	<rect class="dusk" x="0" y={-TOP} width={W} height={H + TOP} />
 </svg>
 
 <style>
@@ -451,6 +452,11 @@
 		display: block;
 		width: 100%;
 		height: 100%;
+	}
+
+	/* The drawing has daylight colours, so dark mode shades it. */
+	.dusk {
+		fill: light-dark(transparent, rgb(12 20 24 / 0.35));
 	}
 
 	svg :global(.shadow) {
