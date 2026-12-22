@@ -75,6 +75,8 @@
 		height: 100%;
 		min-height: 6rem;
 		object-fit: cover;
+		/* Tall photos lose their bottom rather than the head; wide ones stay centred. */
+		object-position: 50% 15%;
 		transition: transform 0.2s;
 	}
 

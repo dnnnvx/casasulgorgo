@@ -214,10 +214,11 @@
 
 	.portrait.photo img {
 		display: block;
-		width: 100%;
+		width: auto;
+		max-width: 100%;
 		height: auto;
-		aspect-ratio: 4 / 3;
-		object-fit: cover;
+		/* Never cropped: portrait photos would lose the head. */
+		max-height: 28rem;
 		border-radius: var(--radius-m);
 	}
 
