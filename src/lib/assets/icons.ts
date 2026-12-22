@@ -1,6 +1,5 @@
 import ArrowLeft from '@tabler/icons-svelte-runes/icons/arrow-left'
 import ArrowRight from '@tabler/icons-svelte-runes/icons/arrow-right'
-import Backpack from '@tabler/icons-svelte-runes/icons/backpack'
 import Ban from '@tabler/icons-svelte-runes/icons/ban'
 import Basket from '@tabler/icons-svelte-runes/icons/basket'
 import Bike from '@tabler/icons-svelte-runes/icons/bike'
@@ -17,9 +16,6 @@ import CloudRain from '@tabler/icons-svelte-runes/icons/cloud-rain'
 import CloudSnow from '@tabler/icons-svelte-runes/icons/cloud-snow'
 import CloudStorm from '@tabler/icons-svelte-runes/icons/cloud-storm'
 import Dots from '@tabler/icons-svelte-runes/icons/dots'
-import Droplet from '@tabler/icons-svelte-runes/icons/droplet'
-import ExternalLink from '@tabler/icons-svelte-runes/icons/external-link'
-import Eye from '@tabler/icons-svelte-runes/icons/eye'
 import Fish from '@tabler/icons-svelte-runes/icons/fish'
 import Flower from '@tabler/icons-svelte-runes/icons/flower'
 import HeartHandshake from '@tabler/icons-svelte-runes/icons/heart-handshake'
@@ -29,7 +25,6 @@ import Leaf from '@tabler/icons-svelte-runes/icons/leaf'
 import Mail from '@tabler/icons-svelte-runes/icons/mail'
 import MapPin from '@tabler/icons-svelte-runes/icons/map-pin'
 import Moon from '@tabler/icons-svelte-runes/icons/moon'
-import Parking from '@tabler/icons-svelte-runes/icons/parking'
 import Paw from '@tabler/icons-svelte-runes/icons/paw'
 import PicnicTable from '@tabler/icons-svelte-runes/icons/picnic-table'
 import Recycle from '@tabler/icons-svelte-runes/icons/recycle'
@@ -41,13 +36,11 @@ import ShieldCheck from '@tabler/icons-svelte-runes/icons/shield-check'
 import Sun from '@tabler/icons-svelte-runes/icons/sun'
 import Sunrise from '@tabler/icons-svelte-runes/icons/sunrise'
 import Sunset from '@tabler/icons-svelte-runes/icons/sunset'
-import Train from '@tabler/icons-svelte-runes/icons/train'
 import Trash from '@tabler/icons-svelte-runes/icons/trash'
 import Trees from '@tabler/icons-svelte-runes/icons/trees'
 import Users from '@tabler/icons-svelte-runes/icons/users'
 import VolumeOff from '@tabler/icons-svelte-runes/icons/volume-off'
 import Walk from '@tabler/icons-svelte-runes/icons/walk'
-import World from '@tabler/icons-svelte-runes/icons/world'
 import type { Component } from 'svelte'
 
 /** Tabler outline icons (tabler.io/icons), imported one by one so only these are bundled. */
@@ -66,7 +59,6 @@ export const icons = {
 	dusk: Sunset,
 	car: Car,
 	bike: Bike,
-	train: Train,
 	walk: Walk,
 	binoculars: Binoculars,
 	route: Route,
@@ -74,11 +66,8 @@ export const icons = {
 	ban: Ban,
 	fish: Fish,
 	trash: Trash,
-	droplet: Droplet,
-	backpack: Backpack,
 	info: InfoCircle,
 	calendar: Calendar,
-	globe: World,
 	cloud: Cloud,
 	fog: CloudFog,
 	rain: CloudRain,
@@ -87,12 +76,9 @@ export const icons = {
 	home: Home,
 	more: Dots,
 	check: Check,
-	parking: Parking,
 	table: PicnicTable,
 	basket: Basket,
-	external: ExternalLink,
 	mail: Mail,
-	eye: Eye,
 	handshake: HeartHandshake,
 	community: BuildingCommunity,
 	recycle: Recycle,

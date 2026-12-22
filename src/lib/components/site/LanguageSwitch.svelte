@@ -7,6 +7,7 @@
 
 	// A cookie, not localStorage: the server reads it to pick the language for the bare domain.
 	const remember = (locale: string) => {
+		// biome-ignore lint/suspicious/noDocumentCookie: the Cookie Store API is async, and the page is already navigating away
 		document.cookie = `locale=${locale}; path=/; max-age=31536000; samesite=lax`
 	}
 </script>

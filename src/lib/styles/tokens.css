@@ -103,7 +103,6 @@
 	--text-xl: 1.5rem;
 	--text-2xl: clamp(1.75rem, 3vw, 2rem);
 	--text-3xl: clamp(2rem, 4.5vw, 3rem);
-	--text-4xl: clamp(2.25rem, 5vw, 3.5rem);
 	--text-5xl: 4rem;
 
 	/* Gap between cards; every card grid uses it. */
@@ -136,9 +135,8 @@
 	--radius-inner: calc(var(--radius-m) - var(--border-width));
 	--radius-pill: 999px;
 
-	--font-display: Fraunces, Georgia, "Times New Roman", serif;
-	--font-body: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-	--font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+	--font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+	--font-body: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 	--wrap: 76rem;
 
 	font-family: var(--font-body);
