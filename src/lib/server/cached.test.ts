@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { cached } from '#lib/server/cached.ts'
+import { cached, inlineIfFast } from '#lib/server/cached.ts'
 
 /** A cache whose clock and source the test controls. */
 const setup = () => {
@@ -71,4 +71,14 @@ test('waits before trying a failing source again, then recovers', async () => {
 	state.time = 10
 	state.source = () => Promise.resolve('back')
 	assert.deepEqual(await read(), { value: 'back', at: 10 })
+})
+
+test('hands over a fast value directly, even null, and a slow one still pending', async () => {
+	assert.deepEqual(await inlineIfFast(Promise.resolve('cached'), 5), { ready: 'cached' })
+	assert.deepEqual(await inlineIfFast(Promise.resolve(null), 5), { ready: null })
+	const slow = new Promise<string>((resolve) => {
+		setTimeout(resolve, 30, 'late')
+	})
+	const result = await inlineIfFast(slow, 5)
+	assert.equal(await result.pending, 'late')
 })

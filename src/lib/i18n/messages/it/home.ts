@@ -1,18 +1,15 @@
 export const home = {
 	title: 'Casa sul Gorgo · Gorghi di Trecenta e natura del Polesine',
-	eyebrow: 'Gorgo della Sposa · Trecenta',
 	heading: 'Un piccolo stagno, tanta vita.',
 	scene:
 		'Il gorgo in pixel art isometrica: la casa con l’orto, il pontile, un airone cenerino e una coppia di germani reali nell’acqua, canneti, pioppi e campi intorno',
-	lead: 'La pianura, le campagne, uno specchio d’acqua. Tanti animali e piante qui trovano casa: li raccontiamo stagione per stagione, per chi vuole conoscerli e rispettarli.',
+	lead: 'Il Gorgo della Sposa, a Trecenta: chi ci vive, stagione per stagione, e come visitarlo con rispetto.',
 	explore: 'Esplora la natura',
 	plan: 'Pianifica la visita',
-	stats: { species: 'specie', groups: 'gruppi', seasons: 'stagioni' },
 	ofTheDay: 'Specie del giorno',
-	ofTheDayNote: 'Ogni giorno una specie diversa.',
 	now: 'Adesso al gorgo',
-	nowEmpty: 'Un periodo tranquillo: osserva le specie presenti tutto l’anno.',
 	highlights: 'Da non perdere',
+	active: (n: number, total: number) => `${n} specie attive su ${total}`,
 	visitTitle: 'Prima di venire',
 	visitPoints: [
 		'Alba e tramonto sono i momenti migliori',
@@ -20,9 +17,6 @@ export const home = {
 		'Resta sui sentieri, cani al guinzaglio'
 	],
 	groupsTitle: 'Chi abita il gorgo',
-	groupsLead: 'Animali e piante, divisi per gruppo.',
-	yearTitle: 'Un anno al gorgo',
-	yearLead: 'Ogni stagione ha i suoi protagonisti.',
 	aboutTitle: 'Il gorgo',
 	about:
 		'Viviamo accanto al Gorgo della Sposa e vogliamo prendercene cura. Questo sito raccoglie ciò che vi abita, stagione per stagione, e come visitarlo nel rispetto della natura.',

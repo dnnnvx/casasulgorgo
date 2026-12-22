@@ -2,19 +2,16 @@ import type { Messages } from '../it/index.ts'
 
 export const home: Messages['home'] = {
 	title: 'Casa sul Gorgo · Gorghi di Trecenta, nature in Polesine',
-	eyebrow: 'Gorgo della Sposa · Trecenta',
 	heading: 'A small pond, full of life.',
 	scene:
 		'The gorgo in isometric pixel art: the house and its vegetable garden, the jetty, a grey heron and a pair of mallards on the water, reeds, poplars and fields all around',
-	lead: 'The plain, the fields, a sheet of water. Many animals and plants make their home here: we follow them season by season, for anyone who wants to know and respect them.',
+	lead: 'Gorgo della Sposa, in Trecenta: who lives there, season by season, and how to visit it with respect.',
 	explore: 'Explore nature',
 	plan: 'Plan your visit',
-	stats: { species: 'species', groups: 'groups', seasons: 'seasons' },
 	ofTheDay: 'Species of the day',
-	ofTheDayNote: 'A different species every day.',
 	now: 'Now at the gorgo',
-	nowEmpty: 'A quiet time: look for the species that stay all year.',
 	highlights: 'Don’t miss',
+	active: (n, total) => `${n} of ${total} species active`,
 	visitTitle: 'Before you come',
 	visitPoints: [
 		'Dawn and dusk are the best times',
@@ -22,9 +19,6 @@ export const home: Messages['home'] = {
 		'Stay on the paths, dogs on a lead'
 	],
 	groupsTitle: 'Who lives at the gorgo',
-	groupsLead: 'Animals and plants, by group.',
-	yearTitle: 'A year at the gorgo',
-	yearLead: 'Every season has its stars.',
 	aboutTitle: 'The gorgo',
 	about:
 		'We live next to Gorgo della Sposa and want to look after it. This site gathers what lives there, season by season, and how to visit it while respecting nature.',

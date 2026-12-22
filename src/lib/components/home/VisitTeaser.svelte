@@ -8,7 +8,7 @@
 </script>
 
 <Card tone="forest">
-	<p class="label"><Icon name="binoculars" size={16} /> {i18n.m.home.visitTitle}</p>
+	<h3>{i18n.m.home.visitTitle}</h3>
 	<ul>
 		{#each i18n.m.home.visitPoints as point (point)}
 			<li><Icon name="check" size={16} /> {point}</li>
@@ -20,15 +20,8 @@
 </Card>
 
 <style>
-	.label {
-		display: flex;
-		align-items: center;
-		gap: var(--space-2);
-		color: var(--primary);
-		font-size: var(--text-xs);
-		font-weight: 700;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
+	h3 {
+		font-size: var(--text-xl);
 	}
 
 	ul {

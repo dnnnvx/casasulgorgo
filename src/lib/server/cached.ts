@@ -47,3 +47,19 @@ export const cached = <T>(
 		return last && now() - last.at < keepFor ? last : null
 	}
 }
+
+/**
+ * For a page's load function: a cached reading goes straight into the HTML; a slow one comes back
+ * still pending, so SvelteKit sends the page now and streams the reading after it. The wrapper object
+ * matters: an async function that returns a bare promise waits for it.
+ */
+export const inlineIfFast = async <T>(reading: Promise<T>, wait = 50) => {
+	const slow = Symbol('slow')
+	const first = await Promise.race([
+		reading,
+		new Promise<typeof slow>((resolve) => {
+			setTimeout(resolve, wait, slow)
+		})
+	])
+	return first === slow ? { pending: reading } : { ready: first as T }
+}

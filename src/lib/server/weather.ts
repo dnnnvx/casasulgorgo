@@ -1,8 +1,6 @@
 import { place } from '#lib/config/place.ts'
 import { cached } from '#lib/server/cached.ts'
 
-type Sky = 'clear' | 'cloudy' | 'overcast' | 'fog' | 'drizzle' | 'rain' | 'snow' | 'storm'
-
 /** WMO weather codes, as listed at https://open-meteo.com/en/docs. */
 const codes: Record<Sky, readonly number[]> = {
 	clear: [0, 1],
@@ -44,6 +42,8 @@ const numberAt = (answer: unknown, ...path: (string | number)[]) => {
 	}
 	return value
 }
+
+export type Sky = 'clear' | 'cloudy' | 'overcast' | 'fog' | 'drizzle' | 'rain' | 'snow' | 'storm'
 
 export type Weather = {
 	/** Degrees Celsius. */

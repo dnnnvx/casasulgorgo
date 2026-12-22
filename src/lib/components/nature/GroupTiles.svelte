@@ -11,11 +11,11 @@
 	const i18n = getI18n()
 </script>
 
-<ul>
+<ul class="sheet cells">
 	{#each groups as group (group)}
 		{@const members = inGroup(group)}
 		<li>
-			<a class="sheet" href={i18n.path(groupPath(group))}>
+			<a href={i18n.path(groupPath(group))}>
 				<span class="art">
 					<Backdrop theme={group}>
 						{#if members[0]}
@@ -31,35 +31,37 @@
 </ul>
 
 <style>
+	/* Nine groups: three rows of three, or one row, so the last row is never short. */
 	ul {
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
-		gap: var(--card-gap);
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 
+	@media (min-width: 60rem) {
+		ul {
+			grid-template-columns: repeat(9, minmax(0, 1fr));
+		}
+	}
+
 	a {
-		display: grid;
-		grid-template-columns: auto 1fr;
-		grid-template-rows: auto auto;
-		column-gap: var(--space-3);
-		align-content: center;
+		display: flex;
+		flex-direction: column;
 		align-items: center;
-		/* Fixed, so every tile matches whatever its name's length: room for a two-line name. */
-		height: 4.75rem;
-		padding: var(--space-2);
+		height: 100%;
+		padding: var(--space-3) var(--space-1);
 		color: var(--ink);
+		text-align: center;
 		text-decoration: none;
 	}
 
 	a:hover {
-		--fill: var(--panel-hover);
+		background: var(--panel-hover);
 	}
 
 	.art {
-		grid-row: span 2;
+		margin-bottom: var(--space-2);
 		width: 3rem;
 		height: 3rem;
 		overflow: hidden;

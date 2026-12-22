@@ -11,6 +11,11 @@ import Calendar from '@tabler/icons-svelte-runes/icons/calendar'
 import Car from '@tabler/icons-svelte-runes/icons/car'
 import Check from '@tabler/icons-svelte-runes/icons/check'
 import Clock from '@tabler/icons-svelte-runes/icons/clock'
+import Cloud from '@tabler/icons-svelte-runes/icons/cloud'
+import CloudFog from '@tabler/icons-svelte-runes/icons/cloud-fog'
+import CloudRain from '@tabler/icons-svelte-runes/icons/cloud-rain'
+import CloudSnow from '@tabler/icons-svelte-runes/icons/cloud-snow'
+import CloudStorm from '@tabler/icons-svelte-runes/icons/cloud-storm'
 import Dots from '@tabler/icons-svelte-runes/icons/dots'
 import Droplet from '@tabler/icons-svelte-runes/icons/droplet'
 import ExternalLink from '@tabler/icons-svelte-runes/icons/external-link'
@@ -73,6 +78,11 @@ export const icons = {
 	info: InfoCircle,
 	calendar: Calendar,
 	globe: World,
+	cloud: Cloud,
+	fog: CloudFog,
+	rain: CloudRain,
+	snow: CloudSnow,
+	storm: CloudStorm,
 	home: Home,
 	more: Dots,
 	check: Check,

@@ -1,9 +1,6 @@
 <script lang="ts">
 	import SpriteIcon from '#lib/components/art/SpriteIcon.svelte'
 	import Backdrop from '#lib/components/ui/Backdrop.svelte'
-	import Badge from '#lib/components/ui/Badge.svelte'
-	import Card from '#lib/components/ui/Card.svelte'
-	import Icon from '#lib/components/ui/Icon.svelte'
 	import { getI18n } from '#lib/i18n/index.ts'
 	import { speciesOfDay } from '#lib/nature/catalog.ts'
 	import { speciesPath } from '#lib/nature/labels.ts'
@@ -16,8 +13,8 @@
 	let photo = $derived(species.photos?.[0])
 </script>
 
-<Card>
-	<p class="label"><Icon name="leaf" size={16} /> {i18n.m.home.ofTheDay}</p>
+<section aria-labelledby="of-the-day">
+	<h2 id="of-the-day" class="overline">{i18n.m.home.ofTheDay}</h2>
 	<a class="species" href={i18n.path(speciesPath(species))}>
 		<span class="sprite">
 			{#if photo}
@@ -34,22 +31,14 @@
 		</span>
 	</a>
 	<p class="text">{i18n.t(species.summary)}</p>
-	<p class="foot">
-		<Badge tone="primary">{i18n.m.groups[species.group].name}</Badge>
-		<span class="note">{i18n.m.home.ofTheDayNote}</span>
-	</p>
-</Card>
+</section>
 
 <style>
-	.label {
+	section {
 		display: flex;
-		align-items: center;
-		gap: var(--space-2);
-		color: var(--primary-ink);
-		font-size: var(--text-xs);
-		font-weight: 700;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
+		flex-direction: column;
+		gap: var(--space-3);
+		padding: var(--space-4);
 	}
 
 	.name {
@@ -102,19 +91,6 @@
 	}
 
 	.text {
-		color: var(--muted);
-		font-size: var(--text-s);
-	}
-
-	.foot {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--space-2);
-		margin-top: auto;
-	}
-
-	.note {
 		color: var(--muted);
 		font-size: var(--text-s);
 	}

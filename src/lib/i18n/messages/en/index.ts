@@ -6,5 +6,6 @@ import { home } from './home.ts'
 import { nature } from './nature.ts'
 import { seasonsPage } from './seasons.ts'
 import { visit } from './visit.ts'
+import { weather } from './weather.ts'
 
-export const en: Messages = { ...common, home, nature, seasonsPage, visit, about, contact }
+export const en: Messages = { ...common, home, nature, seasonsPage, visit, about, contact, weather }
