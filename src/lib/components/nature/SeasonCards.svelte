@@ -14,7 +14,7 @@
 
 <div class="seasons">
 	{#each seasonsFrom(current) as season (season)}
-		<article class="pixel-box" class:current={season === current}>
+		<article class="sheet" class:current={season === current}>
 			<Backdrop theme={season}>
 				<header>
 					<h3>{i18n.m.seasons[season]}</h3>
@@ -49,7 +49,7 @@
 	.seasons {
 		display: grid;
 		grid-template-columns: repeat(4, minmax(0, 1fr));
-		gap: var(--stack-gap) var(--card-gap);
+		gap: var(--card-gap);
 		align-items: stretch;
 	}
 
@@ -68,14 +68,10 @@
 	article {
 		display: flex;
 		flex-direction: column;
-		--fill: var(--panel);
-		--edge: var(--border);
-		--drop: var(--shadow-color);
-		border: var(--border-width) solid transparent;
 	}
 
 	article > :global(.backdrop) {
-		clip-path: var(--pixel-corners-top);
+		border-radius: var(--radius-inner) var(--radius-inner) 0 0;
 	}
 
 	header {
@@ -135,10 +131,8 @@
 
 	/* Same forest treatment as the "before you come" card, so it reads as "now". */
 	article.current {
-		--fill: var(--fill-forest);
+		--fill: var(--forest);
 		--edge: var(--forest-edge);
-		--drop: var(--forest-drop);
-		--card-sheen: var(--dark-card-sheen);
 		color: var(--on-forest);
 	}
 

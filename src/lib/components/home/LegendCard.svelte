@@ -37,9 +37,8 @@
 		overflow: hidden;
 		min-height: 11rem;
 		padding: var(--space-fluid-s);
-		clip-path: var(--pixel-corners);
-		background: var(--dither), linear-gradient(170deg, var(--night-from), var(--night-to));
-		background-blend-mode: soft-light, normal;
+		border-radius: var(--radius-m);
+		background: linear-gradient(170deg, var(--night-from), var(--night-to));
 		color: var(--on-forest);
 	}
 

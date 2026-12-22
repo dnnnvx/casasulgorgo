@@ -84,7 +84,7 @@
 	.goals {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: var(--stack-gap) var(--card-gap);
+		gap: var(--card-gap);
 		margin: 0;
 		padding: 0;
 		list-style: none;

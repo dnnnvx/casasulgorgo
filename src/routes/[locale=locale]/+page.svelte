@@ -356,7 +356,7 @@
 	.dash {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: var(--stack-gap) var(--card-gap);
+		gap: var(--card-gap);
 		position: relative;
 	}
 
@@ -404,7 +404,7 @@
 
 	/* The legend is a second card right after the gorgo card. */
 	.about :global(.card) + :global(section) {
-		margin-top: var(--stack-gap);
+		margin-top: var(--card-gap);
 		min-height: 14rem;
 	}
 
@@ -422,7 +422,7 @@
 
 	.facts div {
 		padding: var(--space-3) var(--space-3);
-		clip-path: var(--pixel-corners);
+		border-radius: var(--radius-m);
 		background: var(--surface);
 	}
 

@@ -67,36 +67,9 @@
 	}
 }
 
-/*
- * Pixel-art box: stepped corners on the 2px grid. clip-path would cut off a border and
- * box-shadow, so ::before draws the edge plus the hard drop and ::after the fill.
- * The box sets --fill (any background), --edge and --drop, and a transparent border for spacing.
- * It must not clip its overflow (that would cut the edge off): media flush with its sides clip
- * themselves with --pixel-corners-top / -left instead.
- */
-.pixel-box {
-	position: relative;
-	isolation: isolate;
-}
-
-.pixel-box::before,
-.pixel-box::after {
-	position: absolute;
-	z-index: -1;
-	clip-path: var(--pixel-corners);
-	content: "";
-	pointer-events: none;
-}
-
-.pixel-box::before {
-	inset: calc(-1 * var(--border-width)) calc(-1 * var(--border-width))
-		calc(-1 * (var(--border-width) + var(--card-drop)));
-	background: linear-gradient(var(--edge) calc(100% - var(--card-drop)), var(--drop) 0);
-}
-
-.pixel-box::after {
-	inset: 0;
-	background: var(--fill);
-	background-blend-mode: soft-light, normal;
-	box-shadow: var(--card-sheen, var(--sheen));
+/* A bordered surface. Components set --fill and --edge, so tones and hover change only those. */
+.sheet {
+	border: var(--border-width) solid var(--edge, var(--border));
+	border-radius: var(--radius-m);
+	background: var(--fill, var(--panel));
 }

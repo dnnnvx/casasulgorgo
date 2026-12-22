@@ -61,11 +61,8 @@
 
 	.panel {
 		overflow: hidden;
-		clip-path: var(--pixel-corners);
-		background:
-			var(--dither), radial-gradient(circle at 85% 0%, rgb(172 196 86 / 0.28), transparent 55%),
-			linear-gradient(160deg, #26462f, var(--forest) 60%, #182e21);
-		background-blend-mode: soft-light, normal, normal;
+		border-radius: var(--radius-m);
+		background: var(--forest);
 		color: var(--on-forest);
 	}
 

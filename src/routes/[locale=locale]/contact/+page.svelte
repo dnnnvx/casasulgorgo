@@ -155,8 +155,7 @@
 
 	input:focus-visible,
 	textarea:focus-visible {
-		border-color: var(--primary);
-		outline: none;
+		border-color: var(--primary-ink);
 	}
 
 	[aria-invalid="true"] {

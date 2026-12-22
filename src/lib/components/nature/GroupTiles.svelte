@@ -15,7 +15,7 @@
 	{#each groups as group (group)}
 		{@const members = inGroup(group)}
 		<li>
-			<a class="pixel-box" href={i18n.path(groupPath(group))}>
+			<a class="sheet" href={i18n.path(groupPath(group))}>
 				<span class="art">
 					<Backdrop theme={group}>
 						{#if members[0]}
@@ -34,7 +34,7 @@
 	ul {
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
-		gap: var(--stack-gap) var(--card-gap);
+		gap: var(--card-gap);
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -50,10 +50,6 @@
 		/* Fixed, so every tile matches whatever its name's length: room for a two-line name. */
 		height: 4.75rem;
 		padding: var(--space-2);
-		--fill: var(--panel);
-		--edge: var(--border);
-		--drop: var(--shadow-color);
-		border: var(--border-width) solid transparent;
 		color: var(--ink);
 		text-decoration: none;
 	}
@@ -66,7 +62,8 @@
 		grid-row: span 2;
 		width: 3rem;
 		height: 3rem;
-		clip-path: var(--pixel-corners);
+		overflow: hidden;
+		border-radius: var(--radius-s);
 	}
 
 	.art :global(.backdrop) {

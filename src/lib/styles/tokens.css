@@ -25,7 +25,7 @@
 	--line: light-dark(#e2d5b8, #3a3328);
 	--forest: #1f3a2a;
 
-	/* Cozy panels: cream fill, chunky warm outline and a hard offset shadow. */
+	/* Panels: cream fill and a thin warm outline. */
 	--panel: light-dark(#fff6e2, #2a251d);
 	--panel-hover: light-dark(#fdeccb, #332d23);
 	--chip: light-dark(#f5e8c8, #373023);
@@ -34,23 +34,10 @@
 	--chip-on-panel: light-dark(#f8f1e1, #3b3326);
 
 	--border: light-dark(#c9b183, #5a4d39);
-	--border-width: 2px;
-	/* Cards on a dark green background: the border sits close to the fill and the
-	   shadow is the deepest tone; in dark mode both lighten so they show against the page. */
-	--forest-edge: light-dark(#1b3828, #5a8a68);
-	--forest-drop: light-dark(#0a1a10, #2d4f39);
-	--dark-card-sheen: inset 0 2px 0 light-dark(rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.22));
-	--shadow-color: light-dark(#d2bd8f, #3c3427);
-	/* The light edge along the top of a raised panel: faint in dark mode. */
-	--sheen: inset 0 2px 0 light-dark(rgb(255 255 255 / 0.35), rgb(255 255 255 / 0.05));
-
-	/* Ordered (Bayer 4×4) dither screen, layered over gradients with background-blend-mode: soft-light. */
-	--dither: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='2' height='2' fill='rgb(72,72,72)'/%3E%3Crect x='2' y='0' width='2' height='2' fill='rgb(132,132,132)'/%3E%3Crect x='4' y='0' width='2' height='2' fill='rgb(87,87,87)'/%3E%3Crect x='6' y='0' width='2' height='2' fill='rgb(147,147,147)'/%3E%3Crect x='0' y='2' width='2' height='2' fill='rgb(162,162,162)'/%3E%3Crect x='2' y='2' width='2' height='2' fill='rgb(102,102,102)'/%3E%3Crect x='4' y='2' width='2' height='2' fill='rgb(177,177,177)'/%3E%3Crect x='6' y='2' width='2' height='2' fill='rgb(117,117,117)'/%3E%3Crect x='0' y='4' width='2' height='2' fill='rgb(94,94,94)'/%3E%3Crect x='2' y='4' width='2' height='2' fill='rgb(154,154,154)'/%3E%3Crect x='4' y='4' width='2' height='2' fill='rgb(79,79,79)'/%3E%3Crect x='6' y='4' width='2' height='2' fill='rgb(139,139,139)'/%3E%3Crect x='0' y='6' width='2' height='2' fill='rgb(184,184,184)'/%3E%3Crect x='2' y='6' width='2' height='2' fill='rgb(124,124,124)'/%3E%3Crect x='4' y='6' width='2' height='2' fill='rgb(169,169,169)'/%3E%3Crect x='6' y='6' width='2' height='2' fill='rgb(109,109,109)'/%3E%3C/svg%3E");
+	--border-width: 1px;
+	/* Outline of dark green cards; lighter in dark mode so it shows against the page. */
+	--forest-edge: light-dark(#1b3828, #3f6a4e);
 	--on-forest: #f3efdf;
-
-	/* Textured fills for the brand's two "special" surfaces; pair with background-blend-mode: soft-light, normal. */
-	--fill-forest: var(--dither), linear-gradient(160deg, #26462f, var(--forest) 60%, #182e21);
-	--fill-primary: var(--dither), linear-gradient(150deg, #c2d778, var(--primary) 55%, #93ad45);
 
 	/* Seasons */
 	--winter: #9db8c6;
@@ -119,12 +106,8 @@
 	--text-4xl: clamp(2.25rem, 5vw, 3.5rem);
 	--text-5xl: 4rem;
 
-	/* Depth of the hard drop shadow under cards and panels. */
-	--card-drop: 4px;
-	/* Gap between cards side by side; every card grid uses it. */
-	--card-gap: var(--space-5);
-	/* Gap between cards stacked on top of each other: adds the shadow's depth so it looks like --card-gap. */
-	--stack-gap: calc(var(--card-gap) + var(--card-drop));
+	/* Gap between cards; every card grid uses it. */
+	--card-gap: var(--space-4);
 
 	/* Minimum space between the page content and the screen edge; full-bleed elements pull back by it. */
 	--gutter: 1.25rem;
@@ -141,96 +124,11 @@
 	/* Header switches (language, theme): every option is the same circle. */
 	--switch-size: 2rem;
 
-	/* A rounded corner drawn as pixel-art steps on the 2px border grid; see .pixel-box. */
-	--pixel-corners: polygon(
-		0 10px,
-		2px 10px,
-		2px 6px,
-		4px 6px,
-		4px 4px,
-		6px 4px,
-		6px 2px,
-		10px 2px,
-		10px 0,
-		calc(100% - 10px) 0,
-		calc(100% - 10px) 2px,
-		calc(100% - 6px) 2px,
-		calc(100% - 6px) 4px,
-		calc(100% - 4px) 4px,
-		calc(100% - 4px) 6px,
-		calc(100% - 2px) 6px,
-		calc(100% - 2px) 10px,
-		100% 10px,
-		100% calc(100% - 10px),
-		calc(100% - 2px) calc(100% - 10px),
-		calc(100% - 2px) calc(100% - 6px),
-		calc(100% - 4px) calc(100% - 6px),
-		calc(100% - 4px) calc(100% - 4px),
-		calc(100% - 6px) calc(100% - 4px),
-		calc(100% - 6px) calc(100% - 2px),
-		calc(100% - 10px) calc(100% - 2px),
-		calc(100% - 10px) 100%,
-		10px 100%,
-		10px calc(100% - 2px),
-		6px calc(100% - 2px),
-		6px calc(100% - 4px),
-		4px calc(100% - 4px),
-		4px calc(100% - 6px),
-		2px calc(100% - 6px),
-		2px calc(100% - 10px),
-		0 calc(100% - 10px)
-	);
-	/* The same steps on only the top or the left corners, for media flush with one side of a pixel box. */
-	--pixel-corners-top: polygon(
-		0 10px,
-		2px 10px,
-		2px 6px,
-		4px 6px,
-		4px 4px,
-		6px 4px,
-		6px 2px,
-		10px 2px,
-		10px 0,
-		calc(100% - 10px) 0,
-		calc(100% - 10px) 2px,
-		calc(100% - 6px) 2px,
-		calc(100% - 6px) 4px,
-		calc(100% - 4px) 4px,
-		calc(100% - 4px) 6px,
-		calc(100% - 2px) 6px,
-		calc(100% - 2px) 10px,
-		100% 10px,
-		100% 100%,
-		0 100%
-	);
-	--pixel-corners-left: polygon(
-		0 10px,
-		2px 10px,
-		2px 6px,
-		4px 6px,
-		4px 4px,
-		6px 4px,
-		6px 2px,
-		10px 2px,
-		10px 0,
-		100% 0,
-		100% 100%,
-		10px 100%,
-		10px calc(100% - 2px),
-		6px calc(100% - 2px),
-		6px calc(100% - 4px),
-		4px calc(100% - 4px),
-		4px calc(100% - 6px),
-		2px calc(100% - 6px),
-		2px calc(100% - 10px),
-		0 calc(100% - 10px)
-	);
-
 	--radius-s: 10px;
+	--radius-m: 14px;
+	/* Media flush with the inside of a sheet: its corner minus the border, so the curves run parallel. */
+	--radius-inner: calc(var(--radius-m) - var(--border-width));
 	--radius-pill: 999px;
-	/* Hard, unblurred drop plus a light inner top edge so panels look raised. */
-	--shadow: 0 var(--card-drop) 0 var(--shadow-color), var(--sheen);
-	--shadow-pressed: 0 1px 0 var(--shadow-color), var(--sheen);
 
 	--font-display: Fraunces, Georgia, "Times New Roman", serif;
 	--font-body: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;

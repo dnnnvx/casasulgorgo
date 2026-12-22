@@ -96,8 +96,7 @@
 	.backdrop {
 		position: relative;
 		overflow: hidden;
-		background: var(--dither), linear-gradient(150deg, var(--from), var(--to));
-		background-blend-mode: soft-light, normal;
+		background: linear-gradient(150deg, var(--from), var(--to));
 		color: #1c2610;
 	}
 

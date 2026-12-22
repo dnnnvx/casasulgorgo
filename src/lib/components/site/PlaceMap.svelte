@@ -53,7 +53,7 @@
 		height: 16rem;
 		margin: 0;
 		overflow: hidden;
-		clip-path: var(--pixel-corners);
+		border-radius: var(--radius-m);
 		background: var(--tile);
 	}
 

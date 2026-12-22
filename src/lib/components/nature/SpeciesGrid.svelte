@@ -16,6 +16,6 @@
 	div {
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
-		gap: var(--stack-gap) var(--card-gap);
+		gap: var(--card-gap);
 	}
 </style>

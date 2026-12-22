@@ -42,7 +42,7 @@
 	{#each ordered as season (season)}
 		{@const stars = starsOf(season, 8)}
 		<section
-			class="season pixel-box"
+			class="season sheet"
 			class:current={season === current}
 			aria-labelledby="season-{season}"
 		>
@@ -93,7 +93,7 @@
 	.seasons {
 		display: grid;
 		grid-template-columns: repeat(4, minmax(0, 1fr));
-		gap: var(--stack-gap) var(--card-gap);
+		gap: var(--card-gap);
 		align-items: stretch;
 	}
 
@@ -113,14 +113,10 @@
 		--chip-bg: var(--chip-on-panel);
 		display: flex;
 		flex-direction: column;
-		--fill: var(--panel);
-		--edge: var(--border);
-		--drop: var(--shadow-color);
-		border: var(--border-width) solid transparent;
 	}
 
 	.season > :global(.backdrop) {
-		clip-path: var(--pixel-corners-top);
+		border-radius: var(--radius-inner) var(--radius-inner) 0 0;
 	}
 
 	/* Same forest treatment as the "before you come" card, so it reads as "now". */
@@ -128,10 +124,8 @@
 		--chip-bg: rgb(255 255 255 / 0.12);
 		--chip-bg-hover: rgb(255 255 255 / 0.2);
 		--chip-ink: var(--on-forest);
-		--fill: var(--fill-forest);
+		--fill: var(--forest);
 		--edge: var(--forest-edge);
-		--drop: var(--forest-drop);
-		--card-sheen: var(--dark-card-sheen);
 		color: var(--on-forest);
 	}
 
@@ -194,6 +188,6 @@
 	}
 
 	.calendar {
-		margin-bottom: var(--stack-gap);
+		margin-bottom: var(--card-gap);
 	}
 </style>

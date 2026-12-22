@@ -27,11 +27,10 @@
 		padding: var(--space-1) var(--space-2);
 		border-radius: var(--radius-pill);
 		font-size: var(--text-xs);
-		font-weight: 700;
+		font-weight: 600;
 		line-height: 1.3;
 		white-space: nowrap;
-		border: 1.5px solid color-mix(in srgb, currentColor 30%, transparent);
-		box-shadow: 0 2px 0 color-mix(in srgb, currentColor 18%, transparent);
+		border: var(--border-width) solid color-mix(in srgb, currentColor 30%, transparent);
 	}
 
 	.neutral {

@@ -22,7 +22,7 @@
 	let photo = $derived(species.photos?.[0])
 </script>
 
-<a class="card pixel-box" href={i18n.path(speciesPath(species))}>
+<a class="card sheet" href={i18n.path(speciesPath(species))}>
 	<span class="habitat">
 		{#if photo}
 			<!-- The name sits right next to it, so the photo is decorative here. -->
@@ -68,10 +68,6 @@
 		display: grid;
 		grid-template-columns: minmax(5.5rem, 1fr) 2fr;
 		min-width: 0;
-		--fill: var(--panel);
-		--edge: var(--border);
-		--drop: var(--shadow-color);
-		border: var(--border-width) solid transparent;
 		color: var(--ink);
 		text-decoration: none;
 	}
@@ -82,7 +78,7 @@
 
 	.habitat {
 		overflow: hidden;
-		clip-path: var(--pixel-corners-left);
+		border-radius: var(--radius-inner) 0 0 var(--radius-inner);
 	}
 
 	.habitat :global(.backdrop) {

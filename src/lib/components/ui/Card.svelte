@@ -13,9 +13,9 @@
 </script>
 
 {#if href}
-	<a class="card pixel-box link {tone} {padding}" {href}>{@render children()}</a>
+	<a class="card sheet link {tone} {padding}" {href}>{@render children()}</a>
 {:else}
-	<div class="card pixel-box {tone} {padding}">{@render children()}</div>
+	<div class="card sheet {tone} {padding}">{@render children()}</div>
 {/if}
 
 <style>
@@ -26,10 +26,6 @@
 		min-width: 0;
 		color: var(--ink);
 		text-decoration: none;
-		/* The edge, drop and fill are drawn by .pixel-box; the border only keeps the spacing. */
-		border: var(--border-width) solid transparent;
-		/* Each tone sets --edge to a darker shade of its own --fill; the drop defaults to the edge. */
-		--drop: var(--edge);
 	}
 
 	.m {
@@ -42,9 +38,6 @@
 
 	.surface {
 		--chip-bg: var(--chip-on-panel);
-		--fill: var(--panel);
-		--edge: var(--border);
-		--drop: var(--shadow-color);
 	}
 
 	.soft {
@@ -54,15 +47,13 @@
 
 	.primary {
 		--edge: #7f9638;
-		--fill: var(--fill-primary);
+		--fill: var(--primary);
 		color: var(--on-primary);
 	}
 
 	.forest {
 		--edge: var(--forest-edge);
-		--drop: var(--forest-drop);
-		--card-sheen: var(--dark-card-sheen);
-		--fill: var(--fill-forest);
+		--fill: var(--forest);
 		color: var(--on-forest);
 	}
 
