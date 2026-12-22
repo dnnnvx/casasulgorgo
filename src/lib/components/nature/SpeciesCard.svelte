@@ -2,11 +2,9 @@
 	import SpriteIcon from '#lib/components/art/SpriteIcon.svelte'
 	import Backdrop from '#lib/components/ui/Backdrop.svelte'
 	import { getI18n } from '#lib/i18n/index.ts'
-	import { phases } from '#lib/nature/catalog.ts'
-	import { phaseLabel, speciesPath } from '#lib/nature/labels.ts'
-	import { months } from '#lib/nature/seasons.ts'
+	import { speciesPath } from '#lib/nature/labels.ts'
 	import type { Species } from '#lib/nature/types.ts'
-	import PhaseCell from './PhaseCell.svelte'
+	import YearStrip from './YearStrip.svelte'
 
 	type Props = {
 		species: Species
@@ -18,7 +16,6 @@
 	let { species, current, summary = true }: Props = $props()
 	const i18n = getI18n()
 
-	let year = $derived(phases(species.calendar))
 	let photo = $derived(species.photos?.[0])
 </script>
 
@@ -46,20 +43,7 @@
 		{#if summary}
 			<span class="summary">{i18n.t(species.summary)}</span>
 		{/if}
-		<span class="year" aria-hidden="true">
-			{#each year as phase, i (i)}
-				<PhaseCell
-					{phase}
-					size="s"
-					current={i === current}
-					title="{i18n.m.monthsShort[months[i] ?? 'jan']}: {phaseLabel(
-						i18n.m,
-						species.kind,
-						phase
-					)}"
-				/>
-			{/each}
-		</span>
+		<span class="year"><YearStrip {species} {current} /></span>
 	</span>
 </a>
 
@@ -148,9 +132,6 @@
 	}
 
 	.year {
-		display: grid;
-		grid-template-columns: repeat(12, 1fr);
-		gap: 2px;
 		margin-top: auto;
 		padding-top: var(--space-2);
 	}

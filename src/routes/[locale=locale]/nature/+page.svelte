@@ -1,140 +1,184 @@
 <script lang="ts">
-	import SpeciesGrid from '#lib/components/nature/SpeciesGrid.svelte'
+	import PhaseLegend from '#lib/components/nature/PhaseLegend.svelte'
+	import SpeciesTable from '#lib/components/nature/SpeciesTable.svelte'
 	import Seo from '#lib/components/site/Seo.svelte'
-	import Chip from '#lib/components/ui/Chip.svelte'
 	import PageHeader from '#lib/components/ui/PageHeader.svelte'
-	import SectionHeading from '#lib/components/ui/SectionHeading.svelte'
 	import { getI18n } from '#lib/i18n/index.ts'
-	import { inGroup, isActive } from '#lib/nature/catalog.ts'
+	import { localeTags } from '#lib/i18n/locales.ts'
+	import { catalog, isActive } from '#lib/nature/catalog.ts'
+	import { type Filter, filterQuery, matchesText, parseFilter } from '#lib/nature/filter.ts'
 	import { groups, kindOf } from '#lib/nature/groups.ts'
-	import { groupPath } from '#lib/nature/labels.ts'
-	import { months } from '#lib/nature/seasons.ts'
+	import { monthIndex, months } from '#lib/nature/seasons.ts'
+	import { goto } from '$app/navigation'
+	import { page } from '$app/state'
 	import type { PageProps } from './$types'
 
 	let { data }: PageProps = $props()
 	const i18n = getI18n()
 
-	/** The month to filter by; null shows the whole year. */
-	let month = $state<number | null>(null)
+	// The address is the only place the filter is stored. Assigning to a derived holds until the
+	// address catches up, so the list reacts at once and typing never waits for the navigation.
+	let filter = $derived(parseFilter(page.url.searchParams))
+	let month = $derived(filter.month === null ? null : monthIndex(filter.month))
 
-	let sections = $derived(
-		groups.map((group) => ({
-			group,
-			species: inGroup(group).filter((s) => month === null || isActive(s, month))
-		}))
-	)
+	let sections = $derived.by(() => {
+		const byName = new Intl.Collator(localeTags[i18n.locale])
+		const found = catalog
+			.filter((s) => month === null || isActive(s, month))
+			.filter((s) => matchesText(s, filter.q))
+			.sort((a, b) => byName.compare(i18n.t(a.name), i18n.t(b.name)))
+		return groups
+			.filter((group) => filter.group === null || group === filter.group)
+			.map((group) => ({ group, species: found.filter((s) => s.group === group) }))
+			.filter(({ species }) => species.length > 0)
+	})
+	let count = $derived(sections.reduce((sum, { species }) => sum + species.length, 0))
+
+	let kinds = $derived([...new Set(sections.map(({ group }) => kindOf(group)))])
+
+	const narrow = (next: Filter) => {
+		filter = next
+		// Replaces the entry: otherwise Back would step through every letter typed.
+		return goto(i18n.path('/nature') + filterQuery(next), { replace: true, reset: false })
+	}
+
+	const fromForm = (form: HTMLFormElement) => {
+		const entries = [...new FormData(form)].map(([key, value]) => [key, String(value)])
+		return narrow(parseFilter(new URLSearchParams(entries)))
+	}
 </script>
 
 <Seo title={i18n.m.nature.title} description={i18n.m.nature.lead} />
 
 <PageHeader title={i18n.m.nature.title} lead={i18n.m.nature.lead} />
 
-<div class="wrap filters">
-	<nav class="row" aria-label={i18n.m.nature.title}>
-		{#each groups as group (group)}
-			<Chip href={i18n.path(groupPath(group))} count={inGroup(group).length}>
-				{i18n.m.groups[group].name}
-			</Chip>
-		{/each}
-	</nav>
-	<!-- The flex row lives in a div inside the fieldset: flex on a fieldset itself misrenders in some browsers. -->
-	<fieldset>
-		<legend class="visually-hidden">{i18n.m.nature.filter}</legend>
-		<div class="month-filter">
-			<span class="filter-label" aria-hidden="true">{i18n.m.nature.filter}</span>
-			<div class="row">
-				<Chip
-					active={month === null}
-					onclick={() => {
-						month = null
-					}}
+<div class="wrap page">
+	<!-- A plain GET form: without JavaScript, Enter loads the same address the script would set. -->
+	<search>
+		<form
+			oninput={(event) => fromForm(event.currentTarget)}
+			onsubmit={(event) => {
+				event.preventDefault()
+				fromForm(event.currentTarget)
+			}}
+		>
+			<label class="search">
+				<span class="overline">{i18n.m.nature.search}</span>
+				<input
+					type="search"
+					name="q"
+					value={filter.q}
+					placeholder={i18n.m.nature.searchHint}
+					autocomplete="off"
+					enterkeyhint="search"
 				>
-					{i18n.m.common.allYear}
-				</Chip>
-				{#each months as key, i (key)}
-					<Chip
-						active={month === i}
-						onclick={() => {
-							month = i
-						}}
-					>
-						{i18n.m.monthsShort[key]}{i === data.today.month ? ' •' : ''}
-					</Chip>
-				{/each}
-			</div>
-		</div>
-	</fieldset>
+			</label>
+			<label>
+				<span class="overline">{i18n.m.nature.group}</span>
+				<select name="group" value={filter.group ?? ''}>
+					<option value="">{i18n.m.nature.allGroups}</option>
+					{#each groups as group (group)}
+						<option value={group}>{i18n.m.groups[group].name}</option>
+					{/each}
+				</select>
+			</label>
+			<label>
+				<span class="overline">{i18n.m.nature.filter}</span>
+				<select name="month" value={filter.month ?? ''}>
+					<option value="">{i18n.m.common.allYear}</option>
+					{#each months as key, i (key)}
+						<option value={key}>
+							{i18n.m.months[key]}{i === data.today.month ? ` (${i18n.m.nature.thisMonth})` : ''}
+						</option>
+					{/each}
+				</select>
+			</label>
+			<noscript><button type="submit">{i18n.m.nature.search}</button></noscript>
+		</form>
+	</search>
+
+	<p class="count">
+		<span role="status">{i18n.m.common.species(count)}</span>
+		{#if filterQuery(filter)}
+			<a href={i18n.path('/nature')} data-sveltekit-reset="false">{i18n.m.nature.reset}</a>
+		{/if}
+	</p>
+
+	{#if count > 0}
+		<details>
+			<summary>{i18n.m.nature.legend}</summary>
+			<PhaseLegend {kinds} />
+		</details>
+		<SpeciesTable {sections} month={month ?? data.today.month} />
+	{:else}
+		<p class="sheet empty">{i18n.m.nature.empty}</p>
+	{/if}
 </div>
 
-{#each sections as section (section.group)}
-	<section class="wrap section" aria-labelledby="group-{section.group}">
-		<SectionHeading
-			id="group-{section.group}"
-			eyebrow={i18n.m.kinds[kindOf(section.group)]}
-			title={i18n.m.groups[section.group].name}
-			lead={i18n.m.groups[section.group].description}
-			action={{ href: i18n.path(groupPath(section.group)), label: i18n.m.common.details }}
-		/>
-		{#if section.species.length}
-			<SpeciesGrid species={section.species} current={month ?? data.today.month} />
-		{:else}
-			<p class="empty">{i18n.m.nature.empty}</p>
-		{/if}
-	</section>
-{/each}
-
 <style>
-	.filters {
+	.page {
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-2);
-		position: sticky;
-		top: 3.8rem;
-		z-index: 2;
-		padding-block: var(--space-3);
-		background: var(--bg);
+		gap: var(--space-3);
 	}
 
-	.row {
+	form {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-3);
+	}
+
+	.search {
+		grid-column: 1 / -1;
+	}
+
+	@media (min-width: 44rem) {
+		form {
+			grid-template-columns: 2fr 1fr 1fr;
+		}
+
+		.search {
+			grid-column: auto;
+		}
+	}
+
+	label {
 		display: flex;
-		gap: var(--space-2);
-		overflow-x: auto;
-		scrollbar-width: none;
-	}
-
-	fieldset {
+		flex-direction: column;
+		gap: var(--space-1);
 		min-width: 0;
-		margin: 0;
-		padding: 0;
-		border: 0;
 	}
 
-	.month-filter {
+	/* 16px text: iOS zooms the page into smaller fields. */
+	input,
+	select {
+		width: 100%;
+		height: 2.75rem;
+		padding-inline: var(--space-3);
+		border: var(--border-width) solid var(--border);
+		border-radius: var(--radius-s);
+		background: var(--panel);
+		color: var(--ink);
+		font: inherit;
+		font-size: var(--text-m);
+	}
+
+	.count {
 		display: flex;
-		align-items: center;
-		gap: var(--space-2);
-		min-width: 0;
+		gap: var(--space-3);
+		font-size: var(--text-s);
+		font-variant-numeric: tabular-nums;
 	}
 
-	.month-filter .row {
-		flex: 1;
-		min-width: 0;
-	}
-
-	.row > :global(*) {
-		flex: none;
-	}
-
-	.filter-label {
-		flex: none;
+	summary {
+		margin-bottom: var(--space-2);
 		color: var(--muted);
 		font-size: var(--text-s);
-		font-weight: 600;
-		white-space: nowrap;
+		cursor: pointer;
 	}
 
 	.empty {
+		padding: var(--space-5) var(--space-4);
 		color: var(--muted);
-		font-size: var(--text-s);
 	}
 </style>

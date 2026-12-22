@@ -14,7 +14,7 @@
 <nav aria-label={i18n.m.nav.language}>
 	{#each locales as locale (locale)}
 		<a
-			href={switchLocale(page.url.pathname, locale)}
+			href={switchLocale(page.url.pathname, locale) + page.url.search}
 			hreflang={locale}
 			lang={locale}
 			title={localeNames[locale]}
