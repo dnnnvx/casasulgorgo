@@ -91,6 +91,9 @@
               Env = [
                 "NODE_ENV=production"
                 "PORT=3000"
+                # nixpkgs' node trusts the system CAs, and the image has none: without this every outgoing
+                # HTTPS request fails (UNABLE_TO_GET_ISSUER_CERT_LOCALLY)
+                "SSL_CERT_FILE=${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt"
               ];
               ExposedPorts."3000/tcp" = { };
               User = "65532:65532";
