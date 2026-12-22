@@ -409,13 +409,8 @@
 	]
 </script>
 
-<svg
-	viewBox="0 {-TOP} {W} {H + TOP}"
-	preserveAspectRatio="xMaxYMid slice"
-	shape-rendering="crispEdges"
-	role="img"
-	aria-label={label}
->
+<!-- Framed on the house and the pond. The drawing goes on past the frame, so a taller box shows more meadow. -->
+<svg viewBox="24 10 208 138" shape-rendering="crispEdges" role="img" aria-label={label}>
 	<defs>
 		{#each seams as seam, i (seam.y)}
 			<pattern id="dither-{i}" width="2" height="2" patternUnits="userSpaceOnUse">
@@ -463,7 +458,7 @@
 	}
 
 	svg :global(.flock) {
-		transform: translate(20px, 4px);
+		transform: translate(60px, 12px);
 	}
 
 	svg :global(.wing.down) {
@@ -506,10 +501,10 @@
 
 	@keyframes fly {
 		from {
-			transform: translate(-40px, 14px);
+			transform: translate(-40px, 22px);
 		}
 		to {
-			transform: translate(280px, 0);
+			transform: translate(280px, 8px);
 		}
 	}
 

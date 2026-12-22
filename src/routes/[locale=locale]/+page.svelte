@@ -192,10 +192,10 @@
 		}
 	}
 
-	/* The drawing's own proportions, so none of it is cut off. */
+	/* Same proportions as the drawing's frame. */
 	.scene {
 		position: relative;
-		aspect-ratio: 256 / 216;
+		aspect-ratio: 208 / 138;
 	}
 
 	/* It has daylight colours, so dark mode shades it. */
@@ -232,6 +232,8 @@
 
 		.scene {
 			grid-row: span 3;
+			/* As tall as the cells beside it: a fixed ratio would stop it from stretching. */
+			aspect-ratio: auto;
 		}
 	}
 
