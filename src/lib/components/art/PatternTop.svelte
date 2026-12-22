@@ -37,36 +37,29 @@
 		height: var(--fade);
 		/* Weaker in the dark, where light sprites under light text would cost it its contrast. */
 		color: light-dark(var(--primary-ink), color-mix(in srgb, var(--primary-ink) 60%, transparent));
-		opacity: 0.55;
+		opacity: 0.45;
 		/* Fades downwards, and stays fainter on the left, under the text. */
 		mask-image:
 			linear-gradient(#000 25%, transparent),
-			linear-gradient(to right, rgb(0 0 0 / 0.5) 30%, #000 70%);
+			linear-gradient(to right, rgb(0 0 0 / 0.4) 30%, #000 70%);
 		mask-composite: intersect;
 	}
 
 	/* Muted text would be too weak over the sprites. */
 	.header {
-		--muted: var(--ink);
+		--muted: var(--ink-soft);
 	}
 
-	/* Small text blurs the sprites right behind it into an even tint; the title is large enough without. */
+	/* Small text needs the extra weight to stand off the sprites; the title is large enough without. */
 	.header :global(:is(p, ol)) {
-		position: relative;
-		z-index: 0;
-		width: fit-content;
-		font-weight: 500;
+		color: var(--ink-soft);
+		font-weight: 650;
 	}
 
-	.header :global(:is(p, ol)::before) {
-		position: absolute;
-		z-index: -1;
-		inset: calc(-1 * var(--space-2)) calc(-1 * var(--space-4));
-		backdrop-filter: blur(14px);
-		mask-image:
-			linear-gradient(to right, transparent, #000 1rem calc(100% - 1rem), transparent),
-			linear-gradient(transparent, #000 0.5rem calc(100% - 0.5rem), transparent);
-		mask-composite: intersect;
-		content: "";
+	/* On narrow screens the text spans the whole pattern, so there is no clear side to keep it stronger on. */
+	@media (max-width: 47.99rem) {
+		.pattern {
+			opacity: 0.32;
+		}
 	}
 </style>

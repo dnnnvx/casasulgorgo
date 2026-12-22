@@ -21,6 +21,8 @@
 	--surface: light-dark(#ffffff, #191d16);
 	--surface-2: light-dark(#eeefe5, #20251c);
 	--ink: light-dark(#22281c, #eceee4);
+	/* Between ink and muted: secondary text on the green wallpaper, where muted is too weak. */
+	--ink-soft: light-dark(#3f4c33, #c6cfb4);
 	--muted: light-dark(#62685a, #a4ab98);
 	--line: light-dark(#e5e7da, #2a3024);
 	--forest: #1f3a2a;
