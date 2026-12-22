@@ -5,6 +5,7 @@ SvelteKit site for [casasulgorgo](https://casasulgorgo.net).
 ```sh
 npm run dev
 npm run check
+npm test
 npm run lint
 ```
 
