@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Scene from '#lib/components/art/Scene.svelte'
+	import SpeciesPattern from '#lib/components/art/SpeciesPattern.svelte'
 	import Highlights from '#lib/components/home/Highlights.svelte'
 	import LegendCard from '#lib/components/home/LegendCard.svelte'
 	import MonthCell from '#lib/components/home/MonthCell.svelte'
@@ -14,12 +15,23 @@
 	import { place } from '#lib/config/place.ts'
 	import { siteUrl } from '#lib/config/site.ts'
 	import { getI18n } from '#lib/i18n/index.ts'
-	import { speciesOfDay } from '#lib/nature/catalog.ts'
+	import { isActive } from '#lib/nature/calendar.ts'
+	import { catalog, speciesOfDay } from '#lib/nature/catalog.ts'
 	import { groups } from '#lib/nature/groups.ts'
+	import { daily } from '#lib/nature/seasons.ts'
 	import type { PageProps } from './$types'
 
 	let { data }: PageProps = $props()
 	const i18n = getI18n()
+
+	// The wallpaper follows the year: sixteen of the species active this month.
+	let inSeason = $derived(
+		daily(
+			catalog.filter((s) => isActive(s, data.today.month)),
+			data.today,
+			16
+		)
+	)
 </script>
 
 <Seo
@@ -56,7 +68,7 @@
 />
 
 <div class="top">
-	<div class="scene"><Scene label={i18n.m.home.scene} withSky={false} /></div>
+	<div class="pattern"><SpeciesPattern species={inSeason} /></div>
 	<section class="wrap intro">
 		<h1>{i18n.m.home.heading}</h1>
 		<p class="lead">{i18n.m.home.lead}</p>
@@ -89,21 +101,19 @@
 <section class="wrap section reveal" aria-labelledby="about">
 	<SectionHeading id="about" title={i18n.m.home.aboutTitle} />
 	<div class="sheet cells gorgo">
-		<div class="wide tall">
-			<Tile>
-				{#snippet ghost()}
-					<Icon name="ripple" size={150} />
-				{/snippet}
-				<h3>{i18n.m.home.originTitle}</h3>
-				<p class="origin">{i18n.m.home.origin}</p>
-			</Tile>
-		</div>
+		<div class="wide scene"><Scene label={i18n.m.home.scene} /></div>
 		{#each i18n.m.home.facts as fact (fact.value)}
 			<div class="fact">
 				<p class="value">{fact.value}</p>
 				<p class="muted">{fact.label}</p>
 			</div>
 		{/each}
+		<div class="wide">
+			<Tile>
+				<h3>{i18n.m.home.originTitle}</h3>
+				<p>{i18n.m.home.origin}</p>
+			</Tile>
+		</div>
 		<div class="wide">
 			<LegendCard title={i18n.m.home.legendTitle} text={i18n.m.home.legend} />
 		</div>
@@ -119,79 +129,44 @@
 </section>
 
 <style>
-	/* The sky starts at the top of the page and dissolves into it behind the data. */
+	/* A wallpaper that dissolves into the page behind the data. */
 	.top {
 		position: relative;
 		isolation: isolate;
-		background: linear-gradient(var(--sky), var(--bg) 32rem);
+		background: linear-gradient(var(--sky), var(--bg) 30rem);
 	}
 
-	.scene {
-		position: absolute;
-		z-index: -1;
-		inset: 0 0 auto auto;
-		width: 100%;
-		height: 27rem;
-		mask-image: linear-gradient(#000 60%, transparent);
-	}
-
-	/* Dusk: the drawing has daylight colours, so dark mode shades it. Full width, or the sky shows a seam. */
-	.top::after {
+	.pattern {
 		position: absolute;
 		z-index: -1;
 		inset: 0 0 auto;
-		height: 27rem;
-		background: linear-gradient(light-dark(transparent, rgb(12 20 24 / 0.45)) 60%, transparent);
-		pointer-events: none;
-		content: "";
+		height: 30rem;
+		color: var(--primary-ink);
+		opacity: 0.22;
+		/* Fades downwards, and stays fainter on the left, under the text. */
+		mask-image:
+			linear-gradient(#000 25%, transparent), linear-gradient(to right, rgb(0 0 0 / 0.4), #000 65%);
+		mask-composite: intersect;
 	}
 
 	.intro {
-		padding-block: var(--space-6) 13rem;
+		padding-block: var(--space-7);
 	}
 
 	h1 {
+		max-width: 14em;
 		font-size: var(--text-3xl);
 		line-height: 1.05;
 	}
 
 	.lead {
-		max-width: 28rem;
+		max-width: 34rem;
 		margin-top: var(--space-3);
-	}
-
-	@media (max-width: 43.99rem) {
-		/* The text comes first on a phone, with the scene below it. */
-		.scene {
-			top: 9rem;
-			height: 20rem;
-			mask-image: linear-gradient(transparent, #000 25% 60%, transparent);
-		}
+		font-size: var(--text-l);
+		text-wrap: pretty;
 	}
 
 	@media (min-width: 44rem) {
-		.scene {
-			width: 72%;
-		}
-
-		.intro {
-			display: flex;
-			flex-direction: column;
-			justify-content: center;
-			min-height: 21rem;
-			padding-block: var(--space-5) var(--space-6);
-		}
-
-		h1,
-		.lead {
-			max-width: 42%;
-		}
-
-		.lead {
-			max-width: min(26rem, 36%);
-			text-wrap: pretty;
-		}
-
 		.now {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
@@ -213,6 +188,20 @@
 		.of-the-day {
 			grid-column: auto;
 		}
+	}
+
+	/* The drawing's own proportions, so none of it is cut off. */
+	.scene {
+		position: relative;
+		aspect-ratio: 256 / 216;
+	}
+
+	/* It has daylight colours, so dark mode shades it. */
+	.scene::after {
+		position: absolute;
+		inset: 0;
+		background: light-dark(transparent, rgb(12 20 24 / 0.35));
+		content: "";
 	}
 
 	.gorgo {
@@ -239,8 +228,8 @@
 			grid-column: span 2;
 		}
 
-		.tall {
-			grid-row: span 2;
+		.scene {
+			grid-row: span 3;
 		}
 	}
 
@@ -257,11 +246,6 @@
 
 	h3 {
 		font-size: var(--text-xl);
-	}
-
-	.origin {
-		max-width: 34rem;
-		font-size: var(--text-l);
 	}
 
 	.muted {

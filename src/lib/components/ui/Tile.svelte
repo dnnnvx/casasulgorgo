@@ -8,20 +8,15 @@
 		tone?: 'panel' | 'forest' | 'photo'
 		/** Fills the tile behind the text (tone photo). */
 		media?: Snippet | undefined
-		/** A large faint drawing in the bottom corner. */
-		ghost?: Snippet | undefined
 	}
 
-	let { children, href, tone = 'panel', media, ghost }: Props = $props()
+	let { children, href, tone = 'panel', media }: Props = $props()
 </script>
 
-<!-- One cell of a .cells grid. On hover its parts move together: top line, drawing, arrow, photo. -->
+<!-- One cell of a .cells grid. On hover its parts move together: top line, arrow, photo. -->
 <svelte:element this={href ? 'a' : 'div'} class="tile {tone}" {href}>
 	{#if media}
 		<span class="media">{@render media()}</span>
-	{/if}
-	{#if ghost}
-		<span class="ghost" aria-hidden="true">{@render ghost()}</span>
 	{/if}
 	<div class="content">{@render children()}</div>
 	{#if href}
@@ -100,22 +95,6 @@
 		color: inherit;
 	}
 
-	.ghost {
-		position: absolute;
-		right: -1.5rem;
-		bottom: -2rem;
-		color: var(--primary);
-		opacity: 0.35;
-		pointer-events: none;
-	}
-
-	/* No free corner on a phone: the drawing would sit under the text. */
-	@media (max-width: 43.99rem) {
-		.ghost {
-			display: none;
-		}
-	}
-
 	a::before {
 		position: absolute;
 		z-index: 1;
@@ -133,10 +112,6 @@
 		&::before {
 			transform: none;
 		}
-
-		.ghost {
-			opacity: 0.6;
-		}
 	}
 
 	a.panel:hover {
@@ -147,7 +122,6 @@
 		a,
 		a::before,
 		.arrow,
-		.ghost,
 		.media > :global(*) {
 			transition:
 				transform 0.3s ease-out,
@@ -162,10 +136,6 @@
 		a:is(:hover, :focus-visible) {
 			.arrow {
 				transform: translate(2px, -2px);
-			}
-
-			.ghost {
-				transform: scale(1.08);
 			}
 
 			.media > :global(*) {

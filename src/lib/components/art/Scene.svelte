@@ -4,8 +4,7 @@
 	import { birdDown, birdUp, drake, hen, heronSmall } from '#lib/art/sprites.ts'
 	import Pixels from './Pixels.svelte'
 
-	/** Without a sky the land meets whatever is behind it along the horizon. */
-	let { label, withSky = true }: { label: string; withSky?: boolean } = $props()
+	let { label }: { label: string } = $props()
 
 	type Item = { depth: number; runs: Run[]; cls?: string | undefined }
 
@@ -28,7 +27,7 @@
 
 	// Pale morning sky, banded with dithered seams.
 	const sky = [
-		{ y: 0, c: '#dae7e3' },
+		{ y: -TOP, c: '#dae7e3' },
 		{ y: 40, c: '#e2ebe4' },
 		{ y: 80, c: '#e9eee3' },
 		{ y: 120, c: '#eff0e2' },
@@ -417,23 +416,21 @@
 	role="img"
 	aria-label={label}
 >
-	{#if withSky}
-		<defs>
-			{#each seams as seam, i (seam.y)}
-				<pattern id="dither-{i}" width="2" height="2" patternUnits="userSpaceOnUse">
-					<rect width="2" height="2" fill={seam.above} />
-					<rect x="1" width="1" height="1" fill={seam.below} />
-					<rect y="1" width="1" height="1" fill={seam.below} />
-				</pattern>
-			{/each}
-		</defs>
-
-		<Pixels runs={skyRuns} />
+	<defs>
 		{#each seams as seam, i (seam.y)}
-			<rect x="0" y={seam.y - 2} width={W} height="2" fill="url(#dither-{i})" />
+			<pattern id="dither-{i}" width="2" height="2" patternUnits="userSpaceOnUse">
+				<rect width="2" height="2" fill={seam.above} />
+				<rect x="1" width="1" height="1" fill={seam.below} />
+				<rect y="1" width="1" height="1" fill={seam.below} />
+			</pattern>
 		{/each}
-		<Pixels runs={sun} />
-	{/if}
+	</defs>
+
+	<Pixels runs={skyRuns} />
+	{#each seams as seam, i (seam.y)}
+		<rect x="0" y={seam.y - 2} width={W} height="2" fill="url(#dither-{i})" />
+	{/each}
+	<Pixels runs={sun} />
 	<Pixels class="cloud slow" runs={cloud(150, 14)} />
 	<Pixels class="cloud" runs={cloud(196, 36)} />
 
@@ -459,8 +456,6 @@
 		display: block;
 		width: 100%;
 		height: 100%;
-		/* The horizon fades out on the text side, instead of ending in a hard vertical cut. */
-		mask-image: linear-gradient(to right, transparent, #000 18%);
 	}
 
 	svg :global(.shadow) {
