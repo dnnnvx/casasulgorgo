@@ -24,12 +24,12 @@
 	let { data }: PageProps = $props()
 	const i18n = getI18n()
 
-	// The wallpaper follows the year: sixteen of the species active this month.
+	// The wallpaper follows the year: up to 24 of the species active this month.
 	let inSeason = $derived(
 		daily(
 			catalog.filter((s) => isActive(s, data.today.month)),
 			data.today,
-			16
+			24
 		)
 	)
 </script>
@@ -133,7 +133,7 @@
 	.top {
 		position: relative;
 		isolation: isolate;
-		background: linear-gradient(var(--sky), var(--bg) 30rem);
+		background: linear-gradient(var(--meadow), var(--bg) 30rem);
 	}
 
 	.pattern {
@@ -141,11 +141,13 @@
 		z-index: -1;
 		inset: 0 0 auto;
 		height: 30rem;
-		color: var(--primary-ink);
-		opacity: 0.22;
+		/* Weaker in the dark, where light sprites under light text would cost it its contrast. */
+		color: light-dark(var(--primary-ink), color-mix(in srgb, var(--primary-ink) 60%, transparent));
+		opacity: 0.55;
 		/* Fades downwards, and stays fainter on the left, under the text. */
 		mask-image:
-			linear-gradient(#000 25%, transparent), linear-gradient(to right, rgb(0 0 0 / 0.4), #000 65%);
+			linear-gradient(#000 25%, transparent),
+			linear-gradient(to right, rgb(0 0 0 / 0.5) 30%, #000 70%);
 		mask-composite: intersect;
 	}
 

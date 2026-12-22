@@ -39,8 +39,8 @@
 	--forest-edge: light-dark(#1b3828, #3f6a4e);
 	--on-forest: #f3efdf;
 
-	/* Behind the home scene: morning sky, or dusk in dark mode. */
-	--sky: light-dark(#cfe6e6, #1b2f33);
+	/* Top of the home page, behind the sprite pattern. */
+	--meadow: light-dark(#d3e39d, #26361a);
 
 	/* Seasons */
 	--winter: #9db8c6;

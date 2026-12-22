@@ -5,12 +5,12 @@
 	/** Wallpaper of species sprites in one tint (currentColor), for behind a page header. */
 	let { species }: { species: readonly Species[] } = $props()
 
-	// Sprite pixels per slot; four columns by four rows make one tile, every other row shifted by half a slot.
-	const slot = 34
-	const columns = 4
+	// In sprite pixels: just over the size of the sprites, so they sit close without touching.
+	const slot = { w: 22, h: 18 }
+	const columns = 6
 	const rows = 4
-	const width = slot * columns
-	const height = slot * rows
+	const width = slot.w * columns
+	const height = slot.h * rows
 
 	/** Dark pixels stay solid and pale ones turn faint, so a one-colour sprite keeps its drawing. */
 	const strength = (hex: string) => {
@@ -18,16 +18,20 @@
 		return (1 - (0.8 * (0.3 * r + 0.59 * g + 0.11 * b)) / 255).toFixed(2)
 	}
 
+	// Taller ones (the herons) would be cut at the top edge and run into the row below.
+	let fitting = $derived(species.filter((s) => s.sprite && s.sprite.rows.length < slot.h))
+
 	let runs = $derived(
 		Array.from({ length: columns * rows }, (_, i) => {
-			const art = species[i % species.length]?.sprite
+			const art = fitting[i % fitting.length]?.sprite
 			if (!art) {
 				return []
 			}
 			const row = Math.floor(i / columns)
 			const w = Math.max(...art.rows.map((r) => r.length))
-			const x = (i % columns) * slot + (row % 2) * (slot / 2) + Math.floor((slot / 2 - w) / 2)
-			const y = row * slot + Math.floor((slot - art.rows.length) / 2)
+			// Every other row shifts by half a slot, like bricks.
+			const x = (i % columns) * slot.w + (row % 2) * (slot.w / 2) + Math.floor((slot.w - w) / 2)
+			const y = row * slot.h + Math.floor((slot.h - art.rows.length) / 2)
 			// A sprite crossing the tile's side is drawn again on the other side, or the tile would cut it.
 			return [x - width, x, x + width]
 				.filter((left) => left < width && left + w > 0)
