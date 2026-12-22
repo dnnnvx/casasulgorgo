@@ -1,6 +1,6 @@
 <script lang="ts">
+	import PatternTop from '#lib/components/art/PatternTop.svelte'
 	import Scene from '#lib/components/art/Scene.svelte'
-	import SpeciesPattern from '#lib/components/art/SpeciesPattern.svelte'
 	import Highlights from '#lib/components/home/Highlights.svelte'
 	import LegendCard from '#lib/components/home/LegendCard.svelte'
 	import MonthCell from '#lib/components/home/MonthCell.svelte'
@@ -67,12 +67,13 @@
 	}}
 />
 
-<div class="top">
-	<div class="pattern"><SpeciesPattern species={inSeason} /></div>
-	<section class="wrap intro">
-		<h1>{i18n.m.home.heading}</h1>
-		<p class="lead">{i18n.m.home.lead}</p>
-	</section>
+<PatternTop species={inSeason}>
+	{#snippet header()}
+		<section class="wrap intro">
+			<h1>{i18n.m.home.heading}</h1>
+			<p class="lead">{i18n.m.home.lead}</p>
+		</section>
+	{/snippet}
 	<div class="wrap">
 		<div class="sheet cells now">
 			<LiveWeather weather={data.weather} />
@@ -82,7 +83,7 @@
 			</div>
 		</div>
 	</div>
-</div>
+</PatternTop>
 
 <section class="wrap section reveal" aria-labelledby="highlights">
 	<SectionHeading id="highlights" title={i18n.m.home.highlights} />
@@ -129,28 +130,6 @@
 </section>
 
 <style>
-	/* A wallpaper that dissolves into the page behind the data. */
-	.top {
-		position: relative;
-		isolation: isolate;
-		background: linear-gradient(var(--meadow), var(--bg) 30rem);
-	}
-
-	.pattern {
-		position: absolute;
-		z-index: -1;
-		inset: 0 0 auto;
-		height: 30rem;
-		/* Weaker in the dark, where light sprites under light text would cost it its contrast. */
-		color: light-dark(var(--primary-ink), color-mix(in srgb, var(--primary-ink) 60%, transparent));
-		opacity: 0.55;
-		/* Fades downwards, and stays fainter on the left, under the text. */
-		mask-image:
-			linear-gradient(#000 25%, transparent),
-			linear-gradient(to right, rgb(0 0 0 / 0.5) 30%, #000 70%);
-		mask-composite: intersect;
-	}
-
 	.intro {
 		padding-block: var(--space-7);
 	}

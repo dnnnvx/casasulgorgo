@@ -1,118 +1,105 @@
 <script lang="ts">
 	import SpriteIcon from '#lib/components/art/SpriteIcon.svelte'
 	import Backdrop from '#lib/components/ui/Backdrop.svelte'
+	import Tile from '#lib/components/ui/Tile.svelte'
 	import { getI18n } from '#lib/i18n/index.ts'
 	import { speciesPath } from '#lib/nature/labels.ts'
 	import type { Species } from '#lib/nature/types.ts'
 	import YearStrip from './YearStrip.svelte'
 
-	type Props = {
-		species: Species
-		/** Highlights this month on the mini calendar. */
-		current?: number | undefined
-		summary?: boolean
-	}
-
-	let { species, current, summary = true }: Props = $props()
+	/** One cell of a SpeciesGrid; current: the month (0-11) to ring on the mini calendar. */
+	let { species, current }: { species: Species; current?: number | undefined } = $props()
 	const i18n = getI18n()
 
 	let photo = $derived(species.photos?.[0])
+	// Commons makes thumbnails in fixed widths: 500px is enough for a card. Any other address stays as it is.
+	let thumbnail = $derived(photo?.src.replace(/\/960px-(?=[^/]+$)/, '/500px-'))
 </script>
 
-<a class="card sheet" href={i18n.path(speciesPath(species))}>
-	<span class="habitat">
-		{#if photo}
-			<!-- The name sits right next to it, so the photo is decorative here. -->
-			<img
-				class="photo"
-				src={photo.src}
-				alt=""
-				width={photo.width}
-				height={photo.height}
-				loading="lazy"
-			>
-		{:else}
-			<Backdrop theme={species.group}>
-				<span class="sprite"><SpriteIcon art={species.sprite} /></span>
-			</Backdrop>
-		{/if}
-	</span>
-	<span class="body">
-		<span class="name">{i18n.t(species.name)}</span>
-		<span class="latin">{species.scientificName}</span>
-		{#if summary}
-			<span class="summary">{i18n.t(species.summary)}</span>
-		{/if}
-		<span class="year"><YearStrip {species} {current} /></span>
-	</span>
-</a>
+<div class="card">
+	<Tile href={i18n.path(speciesPath(species))}>
+		<span class="art">
+			{#if photo}
+				<!-- The name sits right below it, so the photo is decorative here. -->
+				<img src={thumbnail} alt="" width={photo.width} height={photo.height} loading="lazy">
+			{:else}
+				<Backdrop theme={species.group}>
+					<span class="sprite"><SpriteIcon art={species.sprite} /></span>
+				</Backdrop>
+			{/if}
+		</span>
+		<span class="text">
+			<span class="name">{i18n.t(species.name)}</span>
+			<span class="latin">{species.scientificName}</span>
+			<span class="year"><YearStrip {species} {current} /></span>
+		</span>
+	</Tile>
+</div>
 
 <style>
 	.card {
-		display: grid;
-		grid-template-columns: minmax(5.5rem, 1fr) 2fr;
-		min-width: 0;
-		color: var(--ink);
-		text-decoration: none;
-	}
-
-	.card:hover {
-		--fill: var(--panel-hover);
-	}
-
-	.habitat {
-		overflow: hidden;
-		border-radius: var(--radius-inner) 0 0 var(--radius-inner);
-	}
-
-	.habitat :global(.backdrop) {
+		--tile-padding: 0;
 		height: 100%;
 	}
 
-	.photo {
+	/* The arrow lies on the photo here. */
+	.card :global(.arrow) {
+		color: #fff;
+		text-shadow: 0 0 4px rgb(0 0 0 / 0.6);
+	}
+
+	.art {
+		display: block;
+		aspect-ratio: 3 / 2;
+		overflow: hidden;
+		/* Shows until the photo arrives. */
+		background: var(--surface-2);
+	}
+
+	.art :global(.backdrop) {
+		height: 100%;
+	}
+
+	img {
 		display: block;
 		width: 100%;
 		height: 100%;
-		min-height: 6rem;
 		object-fit: cover;
 		/* Tall photos lose their bottom rather than the head; wide ones stay centred. */
 		object-position: 50% 15%;
-		transition: transform 0.2s;
-	}
-
-	.card:hover .photo {
-		transform: scale(1.04);
 	}
 
 	.sprite {
 		display: grid;
 		place-items: center;
 		height: 100%;
-		padding: var(--space-3);
-		transition: transform 0.2s;
-	}
-
-	.card:hover .sprite {
-		transform: scale(1.06);
 	}
 
 	.sprite :global(svg) {
-		max-width: 4rem;
-		filter: drop-shadow(0 2px 0 rgb(0 0 0 / 0.12));
+		max-width: 5rem;
 	}
 
-	.body {
+	@media (prefers-reduced-motion: no-preference) {
+		img,
+		.sprite {
+			transition: transform 0.7s ease-out;
+		}
+
+		.card:hover :is(img, .sprite) {
+			transform: scale(1.05);
+		}
+	}
+
+	.text {
 		display: flex;
+		flex: 1;
 		flex-direction: column;
-		min-width: 0;
-		padding: var(--space-3) var(--space-3);
+		padding: var(--space-1) var(--space-3) var(--space-3);
 	}
 
 	.name {
-		font-family: var(--font-display);
-		font-size: var(--text-m);
 		font-weight: 500;
-		line-height: 1.2;
+		line-height: 1.25;
 	}
 
 	.latin {
@@ -121,20 +108,8 @@
 		font-style: italic;
 	}
 
-	.summary {
-		display: -webkit-box;
-		margin-top: var(--space-1);
-		overflow: hidden;
-		color: var(--muted);
-		font-size: var(--text-s);
-		line-height: 1.4;
-		-webkit-box-orient: vertical;
-		-webkit-line-clamp: 2;
-		line-clamp: 2;
-	}
-
 	.year {
 		margin-top: auto;
-		padding-top: var(--space-2);
+		padding-top: var(--space-3);
 	}
 </style>

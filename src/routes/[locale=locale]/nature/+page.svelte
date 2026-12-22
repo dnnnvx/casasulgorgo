@@ -1,4 +1,5 @@
 <script lang="ts">
+	import PatternTop from '#lib/components/art/PatternTop.svelte'
 	import PhaseLegend from '#lib/components/nature/PhaseLegend.svelte'
 	import SpeciesTable from '#lib/components/nature/SpeciesTable.svelte'
 	import Seo from '#lib/components/site/Seo.svelte'
@@ -21,6 +22,15 @@
 	// address catches up, so the list reacts at once and typing never waits for the navigation.
 	let filter = $derived(parseFilter(page.url.searchParams))
 	let month = $derived(filter.month === null ? null : monthIndex(filter.month))
+
+	// The wallpaper follows the group and the month, not the text: it would flicker at every letter.
+	let wallpaper = $derived(
+		catalog.filter(
+			(s) =>
+				(filter.group === null || s.group === filter.group) &&
+				(month === null || isActive(s, month))
+		)
+	)
 
 	let sections = $derived.by(() => {
 		const byName = new Intl.Collator(localeTags[i18n.locale])
@@ -51,54 +61,60 @@
 
 <Seo title={i18n.m.nature.title} description={i18n.m.nature.lead} />
 
-<PageHeader title={i18n.m.nature.title} lead={i18n.m.nature.lead} />
+<PatternTop species={wallpaper}>
+	{#snippet header()}
+		<PageHeader title={i18n.m.nature.title} lead={i18n.m.nature.lead} />
+	{/snippet}
+	<div class="wrap">
+		<!-- A plain GET form: without JavaScript, Enter loads the same address the script would set. -->
+		<search>
+			<form
+				class="sheet"
+				oninput={(event) => fromForm(event.currentTarget)}
+				onsubmit={(event) => {
+					event.preventDefault()
+					fromForm(event.currentTarget)
+				}}
+			>
+				<label class="search">
+					<span class="overline">{i18n.m.nature.search}</span>
+					<input
+						type="search"
+						class="control"
+						name="q"
+						value={filter.q}
+						placeholder={i18n.m.nature.searchHint}
+						autocomplete="off"
+						enterkeyhint="search"
+					>
+				</label>
+				<label>
+					<span class="overline">{i18n.m.nature.group}</span>
+					<select class="control" name="group" value={filter.group ?? ''}>
+						<option value="">{i18n.m.nature.allGroups}</option>
+						{#each groups as group (group)}
+							<option value={group}>{i18n.m.groups[group].name}</option>
+						{/each}
+					</select>
+				</label>
+				<label>
+					<span class="overline">{i18n.m.nature.filter}</span>
+					<select class="control" name="month" value={filter.month ?? ''}>
+						<option value="">{i18n.m.common.allYear}</option>
+						{#each months as key, i (key)}
+							<option value={key}>
+								{i18n.m.months[key]}{i === data.today.month ? ` (${i18n.m.nature.thisMonth})` : ''}
+							</option>
+						{/each}
+					</select>
+				</label>
+				<noscript><button type="submit">{i18n.m.nature.search}</button></noscript>
+			</form>
+		</search>
+	</div>
+</PatternTop>
 
 <div class="wrap page">
-	<!-- A plain GET form: without JavaScript, Enter loads the same address the script would set. -->
-	<search>
-		<form
-			oninput={(event) => fromForm(event.currentTarget)}
-			onsubmit={(event) => {
-				event.preventDefault()
-				fromForm(event.currentTarget)
-			}}
-		>
-			<label class="search">
-				<span class="overline">{i18n.m.nature.search}</span>
-				<input
-					type="search"
-					class="control"
-					name="q"
-					value={filter.q}
-					placeholder={i18n.m.nature.searchHint}
-					autocomplete="off"
-					enterkeyhint="search"
-				>
-			</label>
-			<label>
-				<span class="overline">{i18n.m.nature.group}</span>
-				<select class="control" name="group" value={filter.group ?? ''}>
-					<option value="">{i18n.m.nature.allGroups}</option>
-					{#each groups as group (group)}
-						<option value={group}>{i18n.m.groups[group].name}</option>
-					{/each}
-				</select>
-			</label>
-			<label>
-				<span class="overline">{i18n.m.nature.filter}</span>
-				<select class="control" name="month" value={filter.month ?? ''}>
-					<option value="">{i18n.m.common.allYear}</option>
-					{#each months as key, i (key)}
-						<option value={key}>
-							{i18n.m.months[key]}{i === data.today.month ? ` (${i18n.m.nature.thisMonth})` : ''}
-						</option>
-					{/each}
-				</select>
-			</label>
-			<noscript><button type="submit">{i18n.m.nature.search}</button></noscript>
-		</form>
-	</search>
-
 	<p class="count">
 		<span role="status">{i18n.m.common.species(count)}</span>
 		{#if filterQuery(filter)}
@@ -122,12 +138,14 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-3);
+		padding-top: var(--space-4);
 	}
 
 	form {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: var(--space-3);
+		padding: var(--space-4);
 	}
 
 	.search {
