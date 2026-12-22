@@ -1,26 +1,26 @@
 <script lang="ts">
 	import PhaseLegend from '#lib/components/nature/PhaseLegend.svelte'
-	import SpeciesChip from '#lib/components/nature/SpeciesChip.svelte'
+	import SeasonCell from '#lib/components/nature/SeasonCell.svelte'
+	import SpeciesStrip from '#lib/components/nature/SpeciesStrip.svelte'
 	import YearGrid from '#lib/components/nature/YearGrid.svelte'
 	import Seo from '#lib/components/site/Seo.svelte'
-	import Backdrop from '#lib/components/ui/Backdrop.svelte'
-	import Badge from '#lib/components/ui/Badge.svelte'
 	import Card from '#lib/components/ui/Card.svelte'
 	import PageHeader from '#lib/components/ui/PageHeader.svelte'
 	import SectionHeading from '#lib/components/ui/SectionHeading.svelte'
 	import { getI18n } from '#lib/i18n/index.ts'
-	import { inGroup, starsOf } from '#lib/nature/catalog.ts'
+	import { highlightsIn, inGroup } from '#lib/nature/catalog.ts'
 	import { groups, kindOf } from '#lib/nature/groups.ts'
 	import { speciesPath, yearRow } from '#lib/nature/labels.ts'
-	import { seasonMonths, seasonOf, seasonsFrom } from '#lib/nature/seasons.ts'
+	import { seasonOf, seasonsFrom } from '#lib/nature/seasons.ts'
 	import type { PageProps } from './$types'
 
 	let { data }: PageProps = $props()
 	const i18n = getI18n()
 
 	let current = $derived(seasonOf(data.today.month))
-	// Start from the current season, so the page reads as "what's next".
-	let ordered = $derived(seasonsFrom(current))
+	// In order from now, so the page reads as "what's next".
+	let others = $derived(seasonsFrom(current).slice(1))
+	let highlights = $derived(highlightsIn(current))
 
 	const kinds = ['animal', 'plant'] as const
 	let calendars = $derived(
@@ -38,37 +38,15 @@
 
 <PageHeader title={i18n.m.seasonsPage.title} lead={i18n.m.seasonsPage.lead} />
 
-<div class="wrap seasons">
-	{#each ordered as season (season)}
-		{@const stars = starsOf(season, 8)}
-		<section
-			class="season sheet"
-			class:current={season === current}
-			aria-labelledby="season-{season}"
-		>
-			<Backdrop theme={season}>
-				<header>
-					<h2 id="season-{season}">{i18n.m.seasons[season]}</h2>
-					<p class="months">{seasonMonths[season].map((m) => i18n.m.months[m]).join(' · ')}</p>
-					{#if season === current}
-						<span class="now"><Badge tone="primary">{i18n.m.seasonsPage.current}</Badge></span>
-					{/if}
-				</header>
-			</Backdrop>
-			<div class="body">
-				<p class="note">{i18n.m.seasonNotes[season]}</p>
-				<h3 class="overline">{i18n.m.seasonsPage.highlights}</h3>
-				<div class="chips">
-					{#each stars.shown as species (species.slug)}
-						<SpeciesChip {species} />
-					{/each}
-					{#if stars.more > 0}
-						<a class="more" href={i18n.path('/nature')}>+{stars.more}</a>
-					{/if}
-				</div>
+<div class="wrap">
+	<div class="sheet cells">
+		<SeasonCell season={current} current />
+		{#if highlights.length}
+			<div>
+				<SpeciesStrip species={highlights} label={i18n.m.seasonsPage.highlights} />
 			</div>
-		</section>
-	{/each}
+		{/if}
+	</div>
 </div>
 
 <section class="wrap section" aria-labelledby="calendar">
@@ -88,106 +66,22 @@
 	{/each}
 </section>
 
+<section class="wrap section" aria-label={i18n.m.seasonsPage.others}>
+	<div class="sheet cells others">
+		{#each others as season (season)}
+			<SeasonCell {season} />
+		{/each}
+	</div>
+</section>
+
 <style>
-	/* Four identical cards (current season first): 4 across, then 2x2, then a single column. */
-	.seasons {
-		display: grid;
-		grid-template-columns: repeat(4, minmax(0, 1fr));
-		gap: var(--card-gap);
-		align-items: stretch;
-	}
-
-	@media (max-width: 64rem) {
-		.seasons {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-	}
-
-	@media (max-width: 40rem) {
-		.seasons {
-			grid-template-columns: 1fr;
-		}
-	}
-
-	.season {
-		--chip-bg: var(--chip-on-panel);
-		display: flex;
-		flex-direction: column;
-	}
-
-	.season > :global(.backdrop) {
-		border-radius: var(--radius-inner) var(--radius-inner) 0 0;
-	}
-
-	/* Same forest treatment as the "before you come" card, so it reads as "now". */
-	.season.current {
-		--chip-bg: rgb(255 255 255 / 0.12);
-		--chip-bg-hover: rgb(255 255 255 / 0.2);
-		--chip-ink: var(--on-forest);
-		--fill: var(--forest);
-		--edge: var(--forest-edge);
-		color: var(--on-forest);
-	}
-
-	header {
-		position: relative;
-		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-		gap: var(--space-1);
-		min-height: 6rem;
-		padding: var(--space-4) var(--space-4);
-	}
-
-	.now {
-		position: absolute;
-		top: 0.85rem;
-		right: 0.85rem;
-	}
-
-	.body {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-2);
-		padding: var(--space-4) var(--space-4) var(--space-4);
-	}
-
-	h2 {
-		font-size: var(--text-xl);
-	}
-
-	.months {
-		font-size: var(--text-s);
-		font-weight: 600;
-		opacity: 0.75;
-	}
-
-	.body h3 {
-		margin-top: var(--space-1);
-	}
-
-	.more {
-		align-self: center;
-		padding: var(--space-1) var(--space-2);
-		color: var(--muted);
-		font-size: var(--text-s);
-		font-weight: 600;
-		text-decoration: none;
-	}
-
-	.current h3,
-	.current .more {
-		color: inherit;
-		opacity: 0.75;
-	}
-
-	.chips {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
-	}
-
 	.calendar {
 		margin-bottom: var(--card-gap);
+	}
+
+	@media (min-width: 60rem) {
+		.others {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
 	}
 </style>

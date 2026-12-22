@@ -1,7 +1,7 @@
 <script lang="ts">
 	import SpriteIcon from '#lib/components/art/SpriteIcon.svelte'
 	import { getI18n } from '#lib/i18n/index.ts'
-	import { phases } from '#lib/nature/catalog.ts'
+	import { phases } from '#lib/nature/calendar.ts'
 	import { groupPath, phaseLabel, speciesPath } from '#lib/nature/labels.ts'
 	import { months } from '#lib/nature/seasons.ts'
 	import type { Group, Species } from '#lib/nature/types.ts'

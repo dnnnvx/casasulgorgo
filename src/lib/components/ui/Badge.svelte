@@ -26,7 +26,9 @@
 		gap: var(--space-2);
 		padding: var(--space-1) var(--space-2);
 		border-radius: var(--radius-pill);
+		font-family: var(--font-body);
 		font-size: var(--text-xs);
+		letter-spacing: normal;
 		font-weight: 600;
 		line-height: 1.3;
 		white-space: nowrap;

@@ -18,7 +18,7 @@
 	const i18n = getI18n()
 </script>
 
-<div class="scroll">
+<div class="grid">
 	<table class:bare>
 		<caption class="visually-hidden">
 			{caption}
@@ -35,7 +35,11 @@
 						style:--season="var(--{seasonOf(i)})"
 						title={i18n.m.months[month]}
 					>
-						<span aria-hidden="true">{i18n.m.monthsShort[month]}</span>
+						<span aria-hidden="true">
+							{i18n.m.monthsShort[month].slice(0, 1)}<span class="rest"
+								>{i18n.m.monthsShort[month].slice(1)}</span
+							>
+						</span>
 						<span class="visually-hidden">{i18n.m.months[month]}</span>
 					</th>
 				{/each}
@@ -68,25 +72,16 @@
 </div>
 
 <style>
-	/*
-	 * Positioned, so the visually hidden labels inside the table (which are absolutely placed)
-	 * are clipped with it instead of stretching the whole page on narrow screens.
-	 */
-	.scroll {
+	/* Holds the visually hidden labels, which are absolutely placed. */
+	.grid {
 		position: relative;
-		overflow-x: auto;
 	}
 
 	table {
 		width: 100%;
-		min-width: 34rem;
 		border-collapse: separate;
 		border-spacing: 2px 3px;
 		table-layout: fixed;
-	}
-
-	table.bare {
-		min-width: 18rem;
 	}
 
 	thead th {
@@ -99,12 +94,39 @@
 		text-align: center;
 	}
 
+	/*
+	 * The months stay in view down a long list. Sticky only works while no ancestor has overflow
+	 * hidden or auto: that ancestor would become the scroller it sticks to.
+	 */
+	table:not(.bare) thead > tr > * {
+		position: sticky;
+		top: calc(var(--header-height) + 1px);
+		z-index: 2;
+		background: var(--panel);
+		/* Covers the gaps between the cells and this month's 3px ring, which would show through. */
+		box-shadow: 0 0 0 3px var(--panel);
+	}
+
 	thead th.current {
 		color: var(--ink);
 	}
 
 	.label-col {
-		width: 11.5rem;
+		width: 8.5rem;
+	}
+
+	.rest {
+		display: none;
+	}
+
+	@media (min-width: 44rem) {
+		.label-col {
+			width: 13rem;
+		}
+
+		.rest {
+			display: inline;
+		}
 	}
 
 	tbody th {
@@ -123,9 +145,14 @@
 	}
 
 	.name {
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
+		font-size: var(--text-xs);
+		line-height: 1.15;
+	}
+
+	@media (min-width: 44rem) {
+		.name {
+			font-size: var(--text-s);
+		}
 	}
 
 	tbody th a:hover .name {

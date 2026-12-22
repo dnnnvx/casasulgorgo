@@ -13,7 +13,7 @@
 	import Icon from '#lib/components/ui/Icon.svelte'
 	import SectionHeading from '#lib/components/ui/SectionHeading.svelte'
 	import { getI18n } from '#lib/i18n/index.ts'
-	import { isSeasonal } from '#lib/nature/catalog.ts'
+	import { isSeasonal } from '#lib/nature/calendar.ts'
 	import { groupPath, yearRow } from '#lib/nature/labels.ts'
 	import type { Rarity } from '#lib/nature/types.ts'
 	import type { PageProps } from './$types'

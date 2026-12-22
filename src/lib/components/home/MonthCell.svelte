@@ -1,7 +1,8 @@
 <script lang="ts">
 	import Badge from '#lib/components/ui/Badge.svelte'
 	import { getI18n } from '#lib/i18n/index.ts'
-	import { catalog, isActive } from '#lib/nature/catalog.ts'
+	import { isActive } from '#lib/nature/calendar.ts'
+	import { catalog } from '#lib/nature/catalog.ts'
 	import { months, seasonOf } from '#lib/nature/seasons.ts'
 
 	/** What the gorgo offers this month: the season, and how much there is to see. */

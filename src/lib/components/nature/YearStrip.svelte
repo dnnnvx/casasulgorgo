@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { getI18n } from '#lib/i18n/index.ts'
-	import { phases } from '#lib/nature/catalog.ts'
+	import { phases } from '#lib/nature/calendar.ts'
 	import { phaseLabel } from '#lib/nature/labels.ts'
 	import { months } from '#lib/nature/seasons.ts'
 	import type { Species } from '#lib/nature/types.ts'
