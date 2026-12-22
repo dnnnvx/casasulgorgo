@@ -56,6 +56,13 @@
             # Hashes come from package-lock.json, so lockfile bumps need no npmDepsHash update
             npmDeps = pkgs.importNpmLock { npmRoot = ./.; };
             npmConfigHook = pkgs.importNpmLock.npmConfigHook;
+            # A failing test fails the image build, so it never gets deployed
+            doCheck = true;
+            checkPhase = ''
+              runHook preCheck
+              npm test
+              runHook postCheck
+            '';
             # adapter-node bundles all devDependencies into build/, so no node_modules at runtime
             installPhase = ''
               runHook preInstall
