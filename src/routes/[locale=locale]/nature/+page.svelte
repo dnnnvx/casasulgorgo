@@ -67,6 +67,7 @@
 				<span class="overline">{i18n.m.nature.search}</span>
 				<input
 					type="search"
+					class="control"
 					name="q"
 					value={filter.q}
 					placeholder={i18n.m.nature.searchHint}
@@ -76,7 +77,7 @@
 			</label>
 			<label>
 				<span class="overline">{i18n.m.nature.group}</span>
-				<select name="group" value={filter.group ?? ''}>
+				<select class="control" name="group" value={filter.group ?? ''}>
 					<option value="">{i18n.m.nature.allGroups}</option>
 					{#each groups as group (group)}
 						<option value={group}>{i18n.m.groups[group].name}</option>
@@ -85,7 +86,7 @@
 			</label>
 			<label>
 				<span class="overline">{i18n.m.nature.filter}</span>
-				<select name="month" value={filter.month ?? ''}>
+				<select class="control" name="month" value={filter.month ?? ''}>
 					<option value="">{i18n.m.common.allYear}</option>
 					{#each months as key, i (key)}
 						<option value={key}>
@@ -148,20 +149,6 @@
 		flex-direction: column;
 		gap: var(--space-1);
 		min-width: 0;
-	}
-
-	/* 16px text: iOS zooms the page into smaller fields. */
-	input,
-	select {
-		width: 100%;
-		height: 2.75rem;
-		padding-inline: var(--space-3);
-		border: var(--border-width) solid var(--border);
-		border-radius: var(--radius-s);
-		background: var(--panel);
-		color: var(--ink);
-		font: inherit;
-		font-size: var(--text-m);
 	}
 
 	.count {

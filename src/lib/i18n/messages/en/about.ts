@@ -8,6 +8,9 @@ export const about: Messages['about'] = {
 		'We see it change every day: herons at dawn, the chorus of frogs on spring nights, reed beds turning gold in autumn. It is a quiet corner of the plain, far from the famous destinations.',
 		'It is not a tourist spot and does not want to become one. Precisely because it is small and little known, it risks being forgotten: litter, neglect and invasive species can spoil it without anyone noticing. Casa sul Gorgo exists to prevent that, and to show how beautiful it is to those who have not discovered it yet.'
 	],
+	hostedTitle: 'Truly home-made',
+	hosted:
+		'This site does not live in someone else’s cloud: it runs on a small group of computers in our home, which we look after ourselves. If it is ever down, the power is probably out.',
 	goalsTitle: 'What we want to do',
 	goalsLead: 'A healthier, better known and more welcoming gorgo, without changing its nature.',
 	goals: [

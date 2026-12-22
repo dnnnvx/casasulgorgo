@@ -80,5 +80,6 @@ test('hands over a fast value directly, even null, and a slow one still pending'
 		setTimeout(resolve, 30, 'late')
 	})
 	const result = await inlineIfFast(slow, 5)
+	assert.ok('pending' in result)
 	assert.equal(await result.pending, 'late')
 })

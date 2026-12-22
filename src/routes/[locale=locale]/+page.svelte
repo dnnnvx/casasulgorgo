@@ -4,12 +4,12 @@
 	import MonthCell from '#lib/components/home/MonthCell.svelte'
 	import SpeciesOfDay from '#lib/components/home/SpeciesOfDay.svelte'
 	import VisitTeaser from '#lib/components/home/VisitTeaser.svelte'
-	import WeatherCell from '#lib/components/home/WeatherCell.svelte'
 	import GroupTiles from '#lib/components/nature/GroupTiles.svelte'
 	import SpeciesStrip from '#lib/components/nature/SpeciesStrip.svelte'
 	import Seo from '#lib/components/site/Seo.svelte'
 	import Icon from '#lib/components/ui/Icon.svelte'
 	import SectionHeading from '#lib/components/ui/SectionHeading.svelte'
+	import LiveWeather from '#lib/components/weather/LiveWeather.svelte'
 	import { place } from '#lib/config/place.ts'
 	import { siteUrl } from '#lib/config/site.ts'
 	import { getI18n } from '#lib/i18n/index.ts'
@@ -66,16 +66,7 @@
 
 <div class="wrap now">
 	<div class="sheet cells">
-		{#if 'ready' in data.weather}
-			<WeatherCell reading={data.weather.ready} />
-		{:else}
-			{#await data.weather.pending}
-				<WeatherCell reading={undefined} />
-			{:then late}
-				<!-- biome-ignore lint/correctness/noUndeclaredVariables: Biome does not see variables declared by {:then} -->
-				<WeatherCell reading={late} />
-			{/await}
-		{/if}
+		<LiveWeather weather={data.weather} />
 		<MonthCell month={data.today.month} />
 		{#if highlights.length}
 			<div class="strip"><SpeciesStrip species={highlights} label={i18n.m.home.highlights} /></div>

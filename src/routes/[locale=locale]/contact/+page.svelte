@@ -23,7 +23,7 @@
 
 <PageHeader title={c.title} lead={c.lead} />
 
-<section class="wrap section">
+<section class="wrap form">
 	{#if form && 'sent' in form}
 		<Card tone="primary">
 			<h2 class="sent"><Icon name="check" /> {c.sent.title}</h2>
@@ -69,6 +69,7 @@
 					<label class="field">
 						<span class="label">{c.name}</span>
 						<input
+							class="control"
 							name="name"
 							autocomplete="name"
 							required
@@ -83,6 +84,7 @@
 					<label class="field">
 						<span class="label">{c.email}</span>
 						<input
+							class="control"
 							name="email"
 							type="email"
 							autocomplete="email"
@@ -100,6 +102,7 @@
 				<label class="field">
 					<span class="label">{c.message}</span>
 					<textarea
+						class="control"
 						name="message"
 						rows="7"
 						required
@@ -132,34 +135,20 @@
 </section>
 
 <style>
+	/* A form reads better narrow, even on a wide screen. */
+	.form {
+		max-width: 44rem;
+		margin-left: max(var(--gutter), (100% - var(--wrap)) / 2);
+	}
+
 	form {
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-5);
 	}
 
-	input,
-	textarea {
-		width: 100%;
-		padding: var(--space-3);
-		border: var(--border-width) solid var(--border);
-		border-radius: var(--radius-s);
-		background: var(--bg);
-		color: var(--ink);
-		font: inherit;
-	}
-
 	textarea {
 		resize: vertical;
-	}
-
-	input:focus-visible,
-	textarea:focus-visible {
-		border-color: var(--primary-ink);
-	}
-
-	[aria-invalid="true"] {
-		border-color: var(--accent);
 	}
 
 	fieldset {
@@ -198,10 +187,12 @@
 	}
 
 	.role span {
-		display: inline-block;
-		padding: var(--space-2) var(--space-4);
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+		padding-inline: var(--space-4);
 		border: var(--border-width) solid var(--border);
-		border-radius: var(--radius-pill);
+		border-radius: var(--radius-s);
 		font-size: var(--text-s);
 		cursor: pointer;
 	}

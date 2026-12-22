@@ -6,6 +6,9 @@ export const about = {
 		'Lo vediamo cambiare ogni giorno: gli aironi all’alba, il coro delle rane nelle notti di primavera, i canneti che d’autunno si fanno dorati. È un angolo di pianura tranquillo, lontano dalle mete più famose.',
 		'Non è un luogo turistico e non vuole diventarlo. Proprio perché è piccolo e poco conosciuto rischia di essere dimenticato: rifiuti, incuria e specie invasive possono rovinarlo in silenzio. Casa sul Gorgo nasce per evitarlo, e per raccontare quanto è bello a chi ancora non lo conosce.'
 	],
+	hostedTitle: 'Fatto in casa, davvero',
+	hosted:
+		'Questo sito non sta nel cloud di qualcun altro: gira su un piccolo gruppo di computer a casa nostra, che gestiamo noi. Se ogni tanto non risponde, probabilmente è saltata la corrente.',
 	goalsTitle: 'Cosa vogliamo fare',
 	goalsLead: 'Un gorgo più sano, più conosciuto e più accogliente, senza snaturarlo.',
 	goals: [

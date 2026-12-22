@@ -2,16 +2,17 @@
 	import type { IconName } from '#lib/assets/icons.ts'
 	import PlaceMap from '#lib/components/site/PlaceMap.svelte'
 	import Seo from '#lib/components/site/Seo.svelte'
-	import Badge from '#lib/components/ui/Badge.svelte'
 	import Button from '#lib/components/ui/Button.svelte'
-	import Card from '#lib/components/ui/Card.svelte'
-	import IconItem from '#lib/components/ui/IconItem.svelte'
-	import IconList from '#lib/components/ui/IconList.svelte'
+	import Icon from '#lib/components/ui/Icon.svelte'
+	import IconCells from '#lib/components/ui/IconCells.svelte'
 	import PageHeader from '#lib/components/ui/PageHeader.svelte'
 	import SectionHeading from '#lib/components/ui/SectionHeading.svelte'
+	import LiveWeather from '#lib/components/weather/LiveWeather.svelte'
 	import { mapLinks } from '#lib/config/place.ts'
 	import { getI18n } from '#lib/i18n/index.ts'
+	import type { PageProps } from './$types'
 
+	let { data }: PageProps = $props()
 	const i18n = getI18n()
 
 	let v = $derived(i18n.m.visit)
@@ -33,127 +34,166 @@
 		'trash'
 	]
 	const whenIcons: IconName[] = ['dawn', 'dusk', 'sun']
+
+	let rules = $derived(
+		v.respect.map((rule, i) => ({ icon: respectIcons[i] ?? ('leaf' as const), ...rule }))
+	)
 </script>
 
 <Seo title={v.title} description={v.lead} />
 
 <PageHeader title={v.title} lead={v.lead} />
 
-<div class="wrap layout">
-	<section aria-labelledby="reach">
-		<SectionHeading id="reach" title={v.reachTitle} />
-		<PlaceMap label={v.map.label} />
-		<p class="cluster open-in">
-			<span class="muted">{v.map.openIn}</span>
-			<Button href={mapLinks.google} external variant="ghost" size="s" iconAfter="external">
-				Google Maps
-			</Button>
-			<Button href={mapLinks.apple} external variant="ghost" size="s" iconAfter="external">
-				Apple Maps
-			</Button>
-			<Button href={mapLinks.openStreetMap} external variant="ghost" size="s" iconAfter="external">
-				OpenStreetMap
-			</Button>
-		</p>
-		<IconList>
-			<IconItem icon="car" title={v.reach.car.title}>
-				{#each v.reach.car.routes as route (route.from)}
-					<span class="route">
-						<span class="from">{route.from}</span>
-						<ol class="muted">
-							{#each route.steps as step (step)}
-								<li>{step}</li>
-							{/each}
-						</ol>
-					</span>
+<div class="wrap">
+	<div class="sheet cells today">
+		<LiveWeather weather={data.weather} />
+		<section aria-labelledby="when">
+			<h2 id="when" class="overline">{v.whenTitle}</h2>
+			<ul>
+				{#each v.when as item, i (item.title)}
+					<li>
+						<Icon name={whenIcons[i] ?? 'sun'} />
+						<span><strong>{item.title}</strong> <span class="muted">{item.text}</span></span>
+					</li>
 				{/each}
-			</IconItem>
-			<IconItem icon="bike" title="{v.reach.bike.title}: {v.reach.bike.route}">
-				<span class="cluster facts">
-					{#each v.reach.bike.facts as fact (fact.label)}
-						<Badge>{fact.label}: {fact.value}</Badge>
+			</ul>
+		</section>
+	</div>
+</div>
+
+<section class="wrap section" aria-labelledby="reach">
+	<SectionHeading id="reach" title={v.reachTitle} />
+	<div class="reach">
+		<div>
+			<PlaceMap label={v.map.label} />
+			<p class="cluster open-in">
+				<span class="muted">{v.map.openIn}</span>
+				<Button href={mapLinks.google} external variant="ghost" size="s">Google Maps</Button>
+				<Button href={mapLinks.apple} external variant="ghost" size="s">Apple Maps</Button>
+				<Button href={mapLinks.openStreetMap} external variant="ghost" size="s">
+					OpenStreetMap
+				</Button>
+			</p>
+		</div>
+		<!-- Sharing a name makes the browser keep only one of them open. -->
+		<div class="sheet cells">
+			<details name="reach" open>
+				<summary><Icon name="car" /> {v.reach.car.title}</summary>
+				<div class="routes">
+					{#each v.reach.car.routes as route (route.from)}
+						<div>
+							<h3>{route.from}</h3>
+							<ol>
+								{#each route.steps as step (step)}
+									<li>{step}</li>
+								{/each}
+							</ol>
+						</div>
 					{/each}
-				</span>
-				<ol class="muted">
+				</div>
+			</details>
+			<details name="reach">
+				<summary><Icon name="bike" /> {v.reach.bike.title}: {v.reach.bike.route}</summary>
+				<dl>
+					{#each v.reach.bike.facts as fact (fact.label)}
+						<div>
+							<dt>{fact.label}</dt>
+							<dd>{fact.value}</dd>
+						</div>
+					{/each}
+				</dl>
+				<ol>
 					{#each v.reach.bike.stops as stop (stop.place)}
-						<li>
-							<span class="from">{stop.place}</span>
-							{stop.text}
-						</li>
+						<li><strong>{stop.place}</strong> {stop.text}</li>
 					{/each}
 				</ol>
-				<span class="fun-fact">{v.reach.bike.funFact}</span>
-			</IconItem>
-			<IconItem icon="walk" title={v.reach.walk.title} text={v.reach.walk.text} />
-		</IconList>
-	</section>
-
-	<section aria-labelledby="when">
-		<SectionHeading
-			id="when"
-			title={v.whenTitle}
-			action={{ href: i18n.path('/seasons'), label: i18n.m.nav.seasons }}
-		/>
-		<IconList>
-			{#each v.when as item, i (item.title)}
-				<IconItem icon={whenIcons[i] ?? 'sun'} title={item.title} text={item.text} />
-			{/each}
-		</IconList>
-	</section>
-</div>
-
-<section class="wrap section respect" aria-labelledby="respect">
-	<Card tone="primary">
-		<SectionHeading id="respect" title={v.respectTitle} lead={v.respectLead} />
-		<IconList layout="grid">
-			{#each v.respect as rule, i (rule.title)}
-				<IconItem
-					icon={respectIcons[i] ?? 'leaf'}
-					tone="glass"
-					title={rule.title}
-					text={rule.text}
-				/>
-			{/each}
-		</IconList>
-	</Card>
+				<p class="muted">{v.reach.bike.funFact}</p>
+			</details>
+			<details name="reach">
+				<summary><Icon name="walk" /> {v.reach.walk.title}</summary>
+				<p class="muted">{v.reach.walk.text}</p>
+			</details>
+		</div>
+	</div>
 </section>
 
-<div class="wrap layout">
-	<section aria-labelledby="bring">
-		<SectionHeading id="bring" title={v.bringTitle} />
-		<IconList columns={2}>
-			{#each v.bring as item (item)}
-				<IconItem icon="backpack">{item}</IconItem>
-			{/each}
-		</IconList>
-	</section>
+<section class="wrap section" aria-labelledby="respect">
+	<SectionHeading id="respect" title={v.respectTitle} lead={v.respectLead} />
+	<IconCells items={rules} columns={4} />
+</section>
 
-	<section aria-labelledby="info">
-		<SectionHeading id="info" title={v.infoTitle} />
-		<IconList>
-			{#each info as item (item.title)}
-				<IconItem icon={item.icon} title={item.title} text={item.text} />
+<section class="wrap section" aria-labelledby="info">
+	<SectionHeading id="info" title={v.infoTitle} />
+	<IconCells items={info} columns={4} />
+	<div class="bring">
+		<h3>{v.bringTitle}</h3>
+		<ul>
+			{#each v.bring as item (item)}
+				<li><Icon name="check" size={16} /> {item}</li>
 			{/each}
-		</IconList>
-	</section>
-</div>
+		</ul>
+	</div>
+</section>
 
 <style>
-	.layout {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: var(--space-fluid-m);
-		padding-block: var(--space-4);
+	.today section {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-3);
+		padding: var(--space-4);
 	}
 
-	@media (max-width: 52rem) {
-		.layout {
-			grid-template-columns: 1fr;
+	@media (min-width: 52rem) {
+		.today {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.reach {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
 
-	.open-in {
-		margin: var(--space-2) 0 var(--space-3);
+	.reach {
+		display: grid;
+		gap: var(--card-gap);
+		align-items: start;
+	}
+
+	.reach > * {
+		min-width: 0;
+	}
+
+	ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.today ul {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-2);
+	}
+
+	.today li {
+		display: flex;
+		gap: var(--space-3);
+	}
+
+	.today li :global(svg) {
+		margin-top: 2px;
+		color: var(--primary-ink);
+	}
+
+	strong,
+	h3 {
+		font-weight: 500;
+	}
+
+	h3 {
+		font-family: var(--font-body);
+		font-size: var(--text-m);
+		letter-spacing: normal;
 	}
 
 	.muted {
@@ -161,33 +201,107 @@
 		font-size: var(--text-s);
 	}
 
-	.route {
+	.open-in {
 		margin-top: var(--space-2);
 	}
 
-	.from {
-		font-size: var(--text-s);
-		font-weight: 600;
+	details {
+		padding-inline: var(--space-4);
+	}
+
+	details[open] {
+		padding-bottom: var(--space-4);
+	}
+
+	summary {
+		display: flex;
+		align-items: center;
+		gap: var(--space-3);
+		min-height: 3rem;
+		font-weight: 500;
+		cursor: pointer;
+	}
+
+	/* Safari shows its own triangle unless it is hidden here. */
+	summary::-webkit-details-marker {
+		display: none;
+	}
+
+	summary::after {
+		width: 0.5rem;
+		height: 0.5rem;
+		margin-left: auto;
+		border: solid var(--muted);
+		border-width: 0 2px 2px 0;
+		transform: rotate(45deg);
+		content: "";
+	}
+
+	details[open] summary::after {
+		transform: rotate(-135deg);
+	}
+
+	summary:focus-visible {
+		outline-offset: -2px;
+	}
+
+	.routes {
+		display: grid;
+		gap: var(--space-4);
 	}
 
 	ol {
-		margin: var(--space-1) 0 0;
-		padding-left: var(--space-4);
-	}
-
-	.facts {
+		display: grid;
 		gap: var(--space-1);
-		margin: var(--space-2) 0 var(--space-1);
-	}
-
-	.fun-fact {
-		margin-top: var(--space-2);
-		color: var(--primary-ink);
+		margin: var(--space-2) 0;
+		padding-left: var(--space-5);
+		color: var(--muted);
 		font-size: var(--text-s);
 	}
 
-	.respect :global(.lead) {
-		color: inherit;
-		opacity: 0.8;
+	ol strong {
+		color: var(--ink);
+	}
+
+	dl {
+		display: grid;
+		gap: var(--space-1);
+		margin: 0;
+		font-size: var(--text-s);
+	}
+
+	dl div {
+		display: grid;
+		grid-template-columns: 6rem 1fr;
+	}
+
+	dt {
+		color: var(--muted);
+	}
+
+	dd {
+		margin: 0;
+	}
+
+	.bring {
+		margin-top: var(--space-4);
+	}
+
+	.bring ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2) var(--space-5);
+		margin-top: var(--space-2);
+		font-size: var(--text-s);
+	}
+
+	.bring li {
+		display: flex;
+		align-items: center;
+		gap: var(--space-2);
+	}
+
+	.bring li :global(svg) {
+		color: var(--primary-ink);
 	}
 </style>

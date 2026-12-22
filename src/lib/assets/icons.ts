@@ -36,6 +36,7 @@ import Recycle from '@tabler/icons-svelte-runes/icons/recycle'
 import Route from '@tabler/icons-svelte-runes/icons/route'
 import School from '@tabler/icons-svelte-runes/icons/school'
 import Seedling from '@tabler/icons-svelte-runes/icons/seedling'
+import Server from '@tabler/icons-svelte-runes/icons/server'
 import ShieldCheck from '@tabler/icons-svelte-runes/icons/shield-check'
 import Sun from '@tabler/icons-svelte-runes/icons/sun'
 import Sunrise from '@tabler/icons-svelte-runes/icons/sunrise'
@@ -97,6 +98,7 @@ export const icons = {
 	recycle: Recycle,
 	school: School,
 	seedling: Seedling,
+	server: Server,
 	shield: ShieldCheck,
 	trees: Trees,
 	users: Users

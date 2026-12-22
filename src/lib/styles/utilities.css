@@ -93,3 +93,20 @@
 .cells a:focus-visible {
 	outline-offset: -2px;
 }
+
+/* Text fields and selects. 16px text: iOS zooms the page into smaller ones. */
+.control {
+	width: 100%;
+	min-height: 2.75rem;
+	padding: var(--space-2) var(--space-3);
+	border: var(--border-width) solid var(--border);
+	border-radius: var(--radius-s);
+	background: var(--panel);
+	color: var(--ink);
+	font: inherit;
+	font-size: var(--text-m);
+}
+
+.control[aria-invalid="true"] {
+	border-color: var(--accent);
+}

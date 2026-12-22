@@ -2,10 +2,8 @@
 	import type { IconName } from '#lib/assets/icons.ts'
 	import Seo from '#lib/components/site/Seo.svelte'
 	import Button from '#lib/components/ui/Button.svelte'
-	import Card from '#lib/components/ui/Card.svelte'
-	import IconBadge from '#lib/components/ui/IconBadge.svelte'
-	import IconItem from '#lib/components/ui/IconItem.svelte'
-	import IconList from '#lib/components/ui/IconList.svelte'
+	import Icon from '#lib/components/ui/Icon.svelte'
+	import IconCells from '#lib/components/ui/IconCells.svelte'
 	import PageHeader from '#lib/components/ui/PageHeader.svelte'
 	import SectionHeading from '#lib/components/ui/SectionHeading.svelte'
 	import { getI18n } from '#lib/i18n/index.ts'
@@ -17,114 +15,86 @@
 	const goalIcons: IconName[] = ['shield', 'trash', 'seedling', 'school', 'community', 'handshake']
 	const projectIcons: IconName[] = ['recycle', 'trees', 'paw', 'binoculars', 'route', 'users']
 	const joinIcons: IconName[] = ['community', 'school', 'handshake', 'users']
+
+	const withIcons = (items: readonly { title: string; text: string }[], icons: IconName[]) =>
+		items.map((item, i) => ({ icon: icons[i] ?? ('leaf' as const), ...item }))
 </script>
 
 <Seo title={a.title} description={a.lead} />
 
 <PageHeader title={a.title} lead={a.lead} />
 
-<section class="wrap section" aria-labelledby="who">
-	<SectionHeading id="who" title={a.whoTitle} />
-	<div class="prose">
+<div class="wrap who">
+	<section aria-labelledby="who">
+		<h2 id="who">{a.whoTitle}</h2>
 		{#each a.who as paragraph (paragraph)}
 			<p>{paragraph}</p>
 		{/each}
-	</div>
-</section>
+	</section>
+	<section class="sheet hosted" aria-labelledby="hosted">
+		<h2 id="hosted"><Icon name="server" /> {a.hostedTitle}</h2>
+		<p>{a.hosted}</p>
+	</section>
+</div>
 
 <section class="wrap section" aria-labelledby="goals">
 	<SectionHeading id="goals" title={a.goalsTitle} lead={a.goalsLead} />
-	<ul class="goals">
-		{#each a.goals as goal, i (goal.title)}
-			<li>
-				<Card tone="soft">
-					<IconBadge name={goalIcons[i] ?? 'leaf'} />
-					<strong>{goal.title}</strong>
-					<span class="muted">{goal.text}</span>
-				</Card>
-			</li>
-		{/each}
-	</ul>
+	<IconCells items={withIcons(a.goals, goalIcons)} columns={3} />
 </section>
 
 <section class="wrap section" aria-labelledby="projects">
 	<SectionHeading id="projects" title={a.projectsTitle} lead={a.projectsLead} />
-	<IconList columns={2}>
-		{#each a.projects as project, i (project.title)}
-			<IconItem icon={projectIcons[i] ?? 'leaf'} title={project.title} text={project.text} />
-		{/each}
-	</IconList>
+	<IconCells items={withIcons(a.projects, projectIcons)} columns={3} />
 </section>
 
-<section class="wrap section join" aria-labelledby="join">
-	<Card tone="primary">
-		<SectionHeading id="join" title={a.joinTitle} lead={a.joinLead} />
-		<IconList layout="grid">
-			{#each a.join as item, i (item.title)}
-				<IconItem icon={joinIcons[i] ?? 'leaf'} tone="glass" title={item.title} text={item.text} />
-			{/each}
-		</IconList>
-		<p class="cluster actions">
-			<Button href={i18n.path('/contact')} variant="dark" icon="mail">{a.contact}</Button>
-			<Button href={i18n.path('/visit')} variant="outline" iconAfter="arrowRight">
-				{i18n.m.home.plan}
-			</Button>
-		</p>
-	</Card>
+<section class="wrap section" aria-labelledby="join">
+	<SectionHeading id="join" title={a.joinTitle} lead={a.joinLead} />
+	<IconCells items={withIcons(a.join, joinIcons)} columns={4} />
+	<p class="contact">
+		<Button href={i18n.path('/contact')} icon="mail">{a.contact}</Button>
+	</p>
 </section>
 
 <style>
-	.prose {
+	.who {
+		display: grid;
+		gap: var(--space-4) var(--space-6);
+		align-items: start;
+	}
+
+	@media (min-width: 52rem) {
+		.who {
+			grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+		}
+	}
+
+	.who section {
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-3);
-		max-width: 44rem;
 	}
 
-	.goals {
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: var(--card-gap);
-		margin: 0;
-		padding: 0;
-		list-style: none;
+	h2 {
+		font-size: var(--text-xl);
 	}
 
-	@media (max-width: 60rem) {
-		.goals {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
+	.hosted {
+		padding: var(--space-4);
 	}
 
-	@media (max-width: 40rem) {
-		.goals {
-			grid-template-columns: 1fr;
-		}
-	}
-
-	.goals li {
+	.hosted h2 {
 		display: flex;
+		align-items: center;
+		gap: var(--space-2);
+		font-size: var(--text-l);
 	}
 
-	.goals li > :global(*) {
-		flex: 1;
-	}
-
-	strong {
-		font-weight: 600;
-	}
-
-	.muted {
+	.hosted p {
 		color: var(--muted);
 		font-size: var(--text-s);
 	}
 
-	.actions {
+	.contact {
 		margin-top: var(--space-4);
-	}
-
-	.join :global(.lead) {
-		color: inherit;
-		opacity: 0.8;
 	}
 </style>

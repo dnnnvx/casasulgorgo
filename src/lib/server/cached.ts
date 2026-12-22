@@ -48,12 +48,15 @@ export const cached = <T>(
 	}
 }
 
+/** What `inlineIfFast` hands to a page: the value itself, or a promise still on its way. */
+export type Inline<T> = { ready: T } | { pending: Promise<T> }
+
 /**
  * For a page's load function: a cached reading goes straight into the HTML; a slow one comes back
  * still pending, so SvelteKit sends the page now and streams the reading after it. The wrapper object
  * matters: an async function that returns a bare promise waits for it.
  */
-export const inlineIfFast = async <T>(reading: Promise<T>, wait = 50) => {
+export const inlineIfFast = async <T>(reading: Promise<T>, wait = 50): Promise<Inline<T>> => {
 	const slow = Symbol('slow')
 	const first = await Promise.race([
 		reading,
