@@ -1,3 +1,11 @@
+<script lang="ts" module>
+	/*
+	 * Every page shows the same board, so it is drawn once per visit: later pages paint it in the
+	 * same frame they mount, instead of flashing an empty canvas until the browser is idle again.
+	 */
+	let drawn: ImageData | undefined
+</script>
+
 <script lang="ts">
 	import type { Attachment } from 'svelte/attachments'
 	import { board } from '#lib/art/board.ts'
@@ -11,7 +19,12 @@
 
 	const paint: Attachment<HTMLCanvasElement> = (canvas) => {
 		const draw = () => {
-			canvas.getContext('2d')?.putImageData(new ImageData(board(size), size.width), 0, 0)
+			drawn ??= new ImageData(board(size), size.width)
+			canvas.getContext('2d')?.putImageData(drawn, 0, 0)
+		}
+		if (drawn) {
+			draw()
+			return
 		}
 		// After the page has settled, so the 30-odd ms of drawing never delays the first paint.
 		if ('requestIdleCallback' in globalThis) {

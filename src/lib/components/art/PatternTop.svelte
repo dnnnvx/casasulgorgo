@@ -70,28 +70,6 @@
 	}
 
 	/*
-	 * The board stays put while the page scrolls over it: scrolled 1:1 down within its clipped
-	 * window, it holds still on screen. Scroll-linked motion can upset vestibular disorders, and
-	 * browsers without scroll timelines just scroll it with the page.
-	 */
-	@media (prefers-reduced-motion: no-preference) {
-		@supports (animation-timeline: scroll()) {
-			.land :global(canvas) {
-				animation: hold linear both;
-				animation-timeline: scroll(root);
-				animation-range: 0 75rem;
-			}
-		}
-	}
-
-	/* Past 75rem of scroll the window is off the top of any screen, so nothing needs to hold. */
-	@keyframes hold {
-		to {
-			transform: translateY(75rem);
-		}
-	}
-
-	/*
 	 * Halfway between the lead and the board: sprites stand at the bottom of a slot as tall as the
 	 * tallest one, so the space above them is already larger and the bottom padding evens it out.
 	 */
