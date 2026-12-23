@@ -10,7 +10,7 @@
 	import PageHeader from '#lib/components/ui/PageHeader.svelte'
 	import SectionHeading from '#lib/components/ui/SectionHeading.svelte'
 	import { getI18n } from '#lib/i18n/index.ts'
-	import { highlightsIn, inGroup, inSeason } from '#lib/nature/catalog.ts'
+	import { highlightsIn, inGroup } from '#lib/nature/catalog.ts'
 	import { groups, kindOf } from '#lib/nature/groups.ts'
 	import { speciesPath, yearRow } from '#lib/nature/labels.ts'
 	import { daily, seasonOf, seasonsFrom } from '#lib/nature/seasons.ts'
@@ -45,7 +45,7 @@
 
 <Seo title={i18n.m.seasonsPage.title} description={i18n.m.seasonsPage.lead} />
 
-<PatternTop species={highlights.length > 0 ? highlights : inSeason(data.today)}>
+<PatternTop>
 	{#snippet header()}
 		<PageHeader title={i18n.m.seasonsPage.title} lead={i18n.m.seasonsPage.lead} />
 	{/snippet}

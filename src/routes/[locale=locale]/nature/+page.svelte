@@ -23,15 +23,6 @@
 	let filter = $derived(parseFilter(page.url.searchParams))
 	let month = $derived(filter.month === null ? null : monthIndex(filter.month))
 
-	// The wallpaper follows the group and the month, not the text: it would flicker at every letter.
-	let wallpaper = $derived(
-		catalog.filter(
-			(s) =>
-				(filter.group === null || s.group === filter.group) &&
-				(month === null || isActive(s, month))
-		)
-	)
-
 	let sections = $derived.by(() => {
 		const byName = new Intl.Collator(localeTags[i18n.locale])
 		const found = catalog
@@ -61,7 +52,7 @@
 
 <Seo title={i18n.m.nature.title} description={i18n.m.nature.lead} />
 
-<PatternTop species={wallpaper}>
+<PatternTop>
 	{#snippet header()}
 		<PageHeader title={i18n.m.nature.title} lead={i18n.m.nature.lead} />
 	{/snippet}

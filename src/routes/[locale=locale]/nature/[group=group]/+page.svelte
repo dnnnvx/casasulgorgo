@@ -38,7 +38,7 @@
 
 <Seo title={info.name} description={info.description} />
 
-<PatternTop species={data.species}>
+<PatternTop>
 	{#snippet header()}
 		<PageHeader
 			title={info.name}

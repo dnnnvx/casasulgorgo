@@ -65,7 +65,7 @@
 
 <Seo title="{name} ({s.scientificName})" description={i18n.t(s.summary)} />
 
-<PatternTop species={data.group}>
+<PatternTop>
 	{#snippet header()}
 		<div class="wrap intro">
 			<Breadcrumbs

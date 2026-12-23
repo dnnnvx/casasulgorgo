@@ -8,7 +8,7 @@
 	import Tile from '#lib/components/ui/Tile.svelte'
 	import { limits, roles } from '#lib/forms/contact.ts'
 	import { getI18n } from '#lib/i18n/index.ts'
-	import { inSeason, speciesOfDay } from '#lib/nature/catalog.ts'
+	import { speciesOfDay } from '#lib/nature/catalog.ts'
 	import { enhance } from '$app/forms'
 	import type { PageProps } from './$types'
 
@@ -24,7 +24,7 @@
 
 <Seo title={c.title} description={c.lead} />
 
-<PatternTop species={inSeason(data.today)}>
+<PatternTop>
 	{#snippet header()}
 		<PageHeader title={c.title} lead={c.lead} />
 	{/snippet}

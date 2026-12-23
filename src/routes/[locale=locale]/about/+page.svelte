@@ -10,10 +10,7 @@
 	import SectionHeading from '#lib/components/ui/SectionHeading.svelte'
 	import Tile from '#lib/components/ui/Tile.svelte'
 	import { getI18n } from '#lib/i18n/index.ts'
-	import { inSeason } from '#lib/nature/catalog.ts'
-	import type { PageProps } from './$types'
 
-	let { data }: PageProps = $props()
 	const i18n = getI18n()
 
 	let a = $derived(i18n.m.about)
@@ -28,7 +25,7 @@
 
 <Seo title={a.title} description={a.lead} />
 
-<PatternTop species={inSeason(data.today)}>
+<PatternTop>
 	{#snippet header()}
 		<PageHeader title={a.title} lead={a.lead} />
 	{/snippet}

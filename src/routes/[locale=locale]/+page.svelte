@@ -17,10 +17,14 @@
 	import { getI18n } from '#lib/i18n/index.ts'
 	import { inSeason, speciesOfDay } from '#lib/nature/catalog.ts'
 	import { groups } from '#lib/nature/groups.ts'
+	import { blockStyle, type FactTopic } from '#lib/styles/block.ts'
 	import type { PageProps } from './$types'
 
 	let { data }: PageProps = $props()
 	const i18n = getI18n()
+
+	// What each of home.facts is about, in the order every locale lists them.
+	const factTopics: readonly FactTopic[] = ['area', 'depth', 'history', 'protection']
 </script>
 
 <Seo
@@ -56,7 +60,7 @@
 	}}
 />
 
-<PatternTop species={inSeason(data.today)}>
+<PatternTop parade={inSeason(data.today)}>
 	{#snippet header()}
 		<section class="wrap intro">
 			<h1>{i18n.m.home.heading}</h1>
@@ -92,8 +96,9 @@
 	<SectionHeading id="about" title={i18n.m.home.aboutTitle} />
 	<div class="sheet cells gorgo">
 		<div class="wide scene"><Scene label={i18n.m.home.scene} /></div>
-		{#each i18n.m.home.facts as fact (fact.value)}
-			<div class="fact">
+		{#each i18n.m.home.facts as fact, i (fact.value)}
+			{@const topic = factTopics[i]}
+			<div class="fact" style={topic && blockStyle(`fact-${topic}`)}>
 				<p class="value">{fact.value}</p>
 				<p class="muted">{fact.label}</p>
 			</div>
@@ -120,7 +125,7 @@
 
 <style>
 	.intro {
-		padding-block: var(--space-7);
+		padding-block: var(--space-5) 0;
 	}
 
 	h1 {
@@ -198,6 +203,8 @@
 
 	.fact {
 		padding: var(--space-5);
+		background: var(--block, var(--panel));
+		color: var(--ink);
 	}
 
 	.value {

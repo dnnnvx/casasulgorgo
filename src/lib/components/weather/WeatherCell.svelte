@@ -5,6 +5,7 @@
 	import { localeTags } from '#lib/i18n/locales.ts'
 	import type { Reading } from '#lib/server/cached.ts'
 	import type { Sky, Weather } from '#lib/server/weather.ts'
+	import { type Block, blockStyle } from '#lib/styles/block.ts'
 
 	/** The weather now; null when there is none, undefined while it is still on its way. */
 	let { reading }: { reading: Reading<Weather> | null | undefined } = $props()
@@ -23,6 +24,17 @@
 
 	let weather = $derived(reading?.value)
 	let sky = $derived(weather?.sky)
+	// Painted like the sky outside: night after dusk whatever the sky, the plain panel while waiting.
+	const blockOf = (now: Weather | undefined): Block | undefined => {
+		if (!now) {
+			return undefined
+		}
+		if (!now.isDay) {
+			return 'night'
+		}
+		return now.sky ? `sky-${now.sky}` : undefined
+	}
+	let block = $derived(blockOf(weather))
 	let icon = $derived<IconName>(
 		sky === 'clear' && !weather?.isDay ? 'moon' : icons[sky ?? 'cloudy']
 	)
@@ -42,7 +54,11 @@
 	])
 </script>
 
-<section aria-labelledby="weather" aria-busy={reading === undefined}>
+<section
+	aria-labelledby="weather"
+	aria-busy={reading === undefined}
+	style={block && blockStyle(block)}
+>
 	<header>
 		<h2 id="weather" class="overline">{i18n.m.weather.title}</h2>
 		<p class="source">
@@ -89,6 +105,8 @@
 		/* The height of a full reading, so nothing moves when it arrives late. */
 		min-height: 10rem;
 		padding: var(--space-4);
+		background: var(--block, var(--panel));
+		color: var(--ink);
 	}
 
 	header {

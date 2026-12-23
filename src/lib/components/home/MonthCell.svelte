@@ -4,6 +4,7 @@
 	import { isActive } from '#lib/nature/calendar.ts'
 	import { catalog } from '#lib/nature/catalog.ts'
 	import { months, seasonOf } from '#lib/nature/seasons.ts'
+	import { blockStyle } from '#lib/styles/block.ts'
 
 	/** What the gorgo offers this month: the season, and how much there is to see. */
 	let { month }: { month: number } = $props()
@@ -13,7 +14,7 @@
 	let active = $derived(catalog.filter((s) => isActive(s, month)).length)
 </script>
 
-<section aria-labelledby="month">
+<section aria-labelledby="month" style={blockStyle(season)}>
 	<h2 id="month" class="overline">{i18n.m.home.now}</h2>
 	<p class="month">
 		<span>{i18n.m.months[months[month] ?? 'jan']}</span>
@@ -31,6 +32,8 @@
 		flex-direction: column;
 		gap: var(--space-2);
 		padding: var(--space-4);
+		background: var(--block);
+		color: var(--ink);
 	}
 
 	.month {

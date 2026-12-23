@@ -30,6 +30,8 @@ export const common = {
 		thisMonth: 'This month',
 		allYear: 'All year',
 		back: 'Back',
+		pauseMotion: 'Pause the animation',
+		playMotion: 'Play the animation',
 		draft: 'Content under review: descriptions and calendars are indicative and will be updated.'
 	},
 	months: {

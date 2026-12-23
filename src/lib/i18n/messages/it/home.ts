@@ -1,6 +1,6 @@
 export const home = {
 	title: 'Casa sul Gorgo · Gorghi di Trecenta e natura del Polesine',
-	heading: 'Un piccolo stagno, tanta vita.',
+	heading: 'Un piccolo gorgo, tanta vita.',
 	scene:
 		'Il gorgo in pixel art isometrica: la casa con l’orto, il pontile, un airone cenerino e una coppia di germani reali nell’acqua, canneti, pioppi e campi intorno',
 	lead: 'Il Gorgo della Sposa, a Trecenta: chi ci vive, stagione per stagione, e come visitarlo con rispetto.',

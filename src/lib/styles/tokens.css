@@ -41,8 +41,6 @@
 	--forest-edge: light-dark(#1b3828, #3f6a4e);
 	--on-forest: #f3efdf;
 
-	/* Top of a page, behind the sprite pattern. */
-	--meadow: light-dark(#d3e39d, #26361a);
 
 	/* Seasons */
 	--winter: #9db8c6;
@@ -90,6 +88,52 @@
 	--phase-leaf: light-dark(#cfe0a0, #5c7034);
 	--phase-flowering: #e08fb4;
 	--phase-fruiting: #cc7a42;
+
+	/*
+	 * Blocks: cells whose fill says something about their data (the sky now, the season, what a
+	 * fact is about), each with the text colour that reads on it. Fills are the same in both
+	 * themes, so tokens.test.ts checks each pair once against WCAG AA. Paint one with blockStyle().
+	 */
+	--block-ink: #15190f;
+	--block-cream: #fbf7e8;
+
+	--block-winter: #9fcbee;
+	--on-block-winter: var(--block-ink);
+	--block-spring: #c2e076;
+	--on-block-spring: var(--block-ink);
+	--block-summer: #f7c95a;
+	--on-block-summer: var(--block-ink);
+	--block-autumn: #f29a5e;
+	--on-block-autumn: var(--block-ink);
+
+	--block-sky-clear: #f9d65c;
+	--on-block-sky-clear: var(--block-ink);
+	--block-sky-cloudy: #b5d3ee;
+	--on-block-sky-cloudy: var(--block-ink);
+	--block-sky-overcast: #bcc6cf;
+	--on-block-sky-overcast: var(--block-ink);
+	--block-sky-fog: #d6d6c8;
+	--on-block-sky-fog: var(--block-ink);
+	--block-sky-drizzle: #9fc7e8;
+	--on-block-sky-drizzle: var(--block-ink);
+	--block-sky-rain: #7fb0e6;
+	--on-block-sky-rain: var(--block-ink);
+	--block-sky-snow: #e2ecf7;
+	--on-block-sky-snow: var(--block-ink);
+	--block-sky-storm: #b19ee6;
+	--on-block-sky-storm: var(--block-ink);
+	/* Any sky after dusk. */
+	--block-night: #1d2b52;
+	--on-block-night: var(--block-cream);
+
+	--block-fact-area: #6fd6d8;
+	--on-block-fact-area: var(--block-ink);
+	--block-fact-depth: #7fb0ee;
+	--on-block-fact-depth: var(--block-ink);
+	--block-fact-history: #ecc985;
+	--on-block-fact-history: var(--block-ink);
+	--block-fact-protection: #8fdc78;
+	--on-block-fact-protection: var(--block-ink);
 
 	/* Spacing scale: every gap, padding and margin picks one of these. */
 	--space-1: 0.25rem;

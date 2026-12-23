@@ -1,4 +1,5 @@
 <script lang="ts">
+	import type { Attachment } from 'svelte/attachments'
 	import type { IconName } from '#lib/assets/icons.ts'
 	import PatternTop from '#lib/components/art/PatternTop.svelte'
 	import PlaceMap from '#lib/components/site/PlaceMap.svelte'
@@ -11,13 +12,55 @@
 	import LiveWeather from '#lib/components/weather/LiveWeather.svelte'
 	import { mapLinks } from '#lib/config/place.ts'
 	import { getI18n } from '#lib/i18n/index.ts'
-	import { inSeason } from '#lib/nature/catalog.ts'
 	import type { PageProps } from './$types'
 
 	let { data }: PageProps = $props()
 	const i18n = getI18n()
 
 	let v = $derived(i18n.m.visit)
+
+	/*
+	 * Side by side, the map stretches to the directions beside it, so each panel opened would
+	 * resize the box and the map with it. This reserves the tallest panel's height instead,
+	 * measured by opening each one within a single frame, so nothing flashes. Re-measured when
+	 * the width changes (text rewraps) or the locale does (other text); without JS the box just
+	 * follows the open panel as before.
+	 */
+	const wide = '(min-width: 52rem)'
+	const tallestPanel =
+		(_locale: string): Attachment<HTMLElement> =>
+		(column) => {
+			const panels = [...column.querySelectorAll('details')]
+			const reserve = () => {
+				column.style.minHeight = ''
+				if (!matchMedia(wide).matches) {
+					return
+				}
+				const open = panels.map((panel) => panel.open)
+				let tallest = 0
+				for (const panel of panels) {
+					panel.open = true
+					tallest = Math.max(tallest, column.offsetHeight)
+					panel.open = false
+				}
+				panels.forEach((panel, i) => {
+					panel.open = open[i] ?? false
+				})
+				column.style.minHeight = `${tallest}px`
+			}
+			// Only width changes: the min-height set here changes the height and would loop.
+			let width = -1
+			const observer = new ResizeObserver(([entry]) => {
+				const next = Math.round(entry?.contentRect.width ?? 0)
+				if (next !== width) {
+					width = next
+					reserve()
+				}
+			})
+			observer.observe(column)
+			document.fonts.ready.then(reserve)
+			return () => observer.disconnect()
+		}
 	let info = $derived([
 		{ icon: 'leaf', ...v.info.access },
 		{ icon: 'table', ...v.info.picnic },
@@ -44,7 +87,7 @@
 
 <Seo title={v.title} description={v.lead} />
 
-<PatternTop species={inSeason(data.today)}>
+<PatternTop>
 	{#snippet header()}
 		<PageHeader title={v.title} lead={v.lead} />
 	{/snippet}
@@ -81,7 +124,7 @@
 			</p>
 		</div>
 		<!-- Sharing a name makes the browser keep only one of them open. -->
-		<div>
+		<div {@attach tallestPanel(i18n.locale)}>
 			<details name="reach" open>
 				<summary><Icon name="car" /> {v.reach.car.title}</summary>
 				<div class="routes">

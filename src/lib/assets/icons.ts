@@ -27,6 +27,8 @@ import MapPin from '@tabler/icons-svelte-runes/icons/map-pin'
 import Moon from '@tabler/icons-svelte-runes/icons/moon'
 import Paw from '@tabler/icons-svelte-runes/icons/paw'
 import PicnicTable from '@tabler/icons-svelte-runes/icons/picnic-table'
+import PlayerPause from '@tabler/icons-svelte-runes/icons/player-pause'
+import PlayerPlay from '@tabler/icons-svelte-runes/icons/player-play'
 import Recycle from '@tabler/icons-svelte-runes/icons/recycle'
 import Route from '@tabler/icons-svelte-runes/icons/route'
 import School from '@tabler/icons-svelte-runes/icons/school'
@@ -55,6 +57,8 @@ export const icons = {
 	sun: Sun,
 	auto: BrightnessHalf,
 	moon: Moon,
+	pause: PlayerPause,
+	play: PlayerPlay,
 	dawn: Sunrise,
 	dusk: Sunset,
 	car: Car,
